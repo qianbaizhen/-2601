@@ -1,0 +1,2435 @@
+\documentclass[10pt]{article}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry}
+\geometry{b5paper,total={136mm,210mm},left=20mm,top=20mm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single}
+
+\newcommand{\studentname}{（请填写姓名）}
+\newcommand{\studentid}{（请填写学号）}
+\newcommand{\D}{\Delta}
+\newcommand{\rmd}{\mathrm{d}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\arccot}{\operatorname{arccot}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\,\mathrm{d}}
+\allowdisplaybreaks[4]
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.35em}
+\sloppy
+\newcommand{\problem}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak}
+\newcommand{\sol}{\par\smallskip\noindent\textbf{解：}\enspace}
+\newcommand{\note}{\par\smallskip\noindent\textbf{说明：}\enspace}
+
+\title{\bfseries 高等数学（一）必做题参考解答}
+\author{姓名：\studentname\quad 学号：\studentid}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{minipage}{0.9\linewidth}
+\small
+\textbf{使用说明.} 本稿逐题解答答题册中的“第一组补充题（必做）”，并按同济大学数学系《高等数学》第七版补写了指定教材题号。若你的教材版次不同，请以原题干为准。证明与计算均写明依据；个别补充题原条件或符号有笔误之处，均在相应位置指出并给出修正后的正确命题。
+\end{minipage}
+\end{center}
+
+\tableofcontents
+\bigskip
+
+\section{函数}
+
+\problem{1. 反三角函数等式及其几何意义}
+
+\sol (1) 记 \(\alpha=\arctan2,\ \beta=\arctan3\)。由正切加法公式，
+\[
+\tan(\alpha+\beta)=\frac{2+3}{1-2\cdot3}=-1.
+\]
+又 \(\alpha,\beta\in(\pi/4,\pi/2)\)，故 \(\alpha+\beta\in(\pi/2,\pi)\)。在此区间内正切值为 \(-1\) 的角唯一，故 \(\alpha+\beta=3\pi/4\)。再加上 \(\arctan1=\pi/4\) 即得所证。
+
+几何上，\(\arctan m\) 是斜率为 \(m\) 的直线（方向向量 \((1,m)\)）与 \(x\) 轴正向的夹角。复数 \(1+i,1+2i,1+3i\) 的辐角分别为三个反正切值，而
+\[
+(1+i)(1+2i)(1+3i)=-10,
+\]
+其辐角为 \(\pi\)；三数辐角均在 \((0,\pi/2)\)，故辐角之和为 \(\pi\)。这就是“三个角相加为平角”的旋转（复数乘法）解释。
+
+(2) 令 \(\theta=\arctan x\in(-\pi/2,\pi/2)\)。由 \(\cot(\pi/2-\theta)=\tan\theta=x\)，且 \(\pi/2-\theta\in(0,\pi)\) 正好是反余切的主值区间，由反函数定义得 \(\arccot x=\pi/2-\theta\)，移项即得。
+
+几何上，\(\arctan x\) 与 \(\arccot x\) 是同一个直角三角形中互余的两个锐角（当 \(x>0\) 时）；对 \(x<0\)，用主值区间的互补关系理解。也可看成直线 \(y=xz\) 与坐标轴的夹角关系。
+
+(3) 令 \(y=(1-x)/(1+x)\)。当 \(x>-1\) 时分母为正。由正切加法公式
+\[
+\tan\!\left(\arctan x+\arctan y\right)
+=\frac{x+y}{1-xy}
+=\frac{x+(1-x)/(1+x)}{1-x(1-x)/(1+x)}
+=\frac{1+x^2}{1+x^2}=1.
+\]
+还需确定所在分支。由 \(x>-1\)，有 \(\arctan x\in(-\pi/4,\pi/2)\)。又在 \((-1,+\infty)\) 上 \(y=(1-x)/(1+x)\) 严格递减，其值域为 \(\mathbb R\)，所以 \(\arctan y\in(-\pi/2,\pi/2)\)。直接检查：当 \(x\to-1^+\) 时两项之和趋于 \(-\pi/4+\pi/2=\pi/4\)；和函数在 \((-1,\infty)\) 上连续，且在所考虑的各段上不可能越过使正切无定义的点（若和等于 \(\pi/2+k\pi\)，其正切无定义，与上式的有限值 \(1\) 矛盾）。因此和恒取主值 \(\pi/4\)。
+
+几何上，这表示以 \((1,x)\) 为方向的一条射线与将 \(x\) 作分式线性变换 \((1-x)/(1+x)\) 后所得方向角之和恒为 \(45^\circ\)；代数上它对应正切加法公式的“对合”：变换 \(x\mapsto(1-x)/(1+x)\) 在角度层面是把 \(\alpha\) 变为 \(\pi/4-\alpha\)。
+
+\problem{2. 反三角函数恒等式}
+
+\sol (1) 定义域为 \(|x|<1\)（端点处右端无有限实值）。令
+\(\theta=\arctan(x/\sqrt{1-x^2})\in(-\pi/2,\pi/2)\)。则
+\[
+\tan\theta=\frac{x}{\sqrt{1-x^2}},\qquad
+\cos\theta=\frac1{\sqrt{1+\tan^2\theta}}=\sqrt{1-x^2}>0,
+\]
+从而 \(\sin\theta=\tan\theta\cos\theta=x\)。由 \(\theta\in(-\pi/2,\pi/2)\) 及反正弦的主值定义，\(\theta=\arcsin x\)。几何上这是直角三角形中“对边/斜边”与“对边/邻边”两种比值的互化。
+
+(2) 令 \(\theta=\arcsin\sqrt x\)。因 \(x\in[0,1]\)，有 \(\theta\in[0,\pi/2]\)，于是 \(2\theta\in[0,\pi]\)。并且
+\[
+\cos(2\theta)=1-2\sin^2\theta=1-2x.
+\]
+反余弦的值域是 \([0,\pi]\)，且与余弦在 \([0,\pi]\) 上互为反函数，故 \(\arccos(1-2x)=2\theta=2\arcsin\sqrt x\)。几何上就是余弦的二倍角公式。
+
+(3) \textbf{原式必须加主值分支条件。} 右端反正切取主值 \((-\pi/2,\pi/2)\)。由正切加法公式，当两边的正切均有意义时，
+\[
+\tan\!\left(\arctan x\pm\arctan y\right)=\frac{x\pm y}{1\mp xy}.
+\]
+但 \(\arctan x\pm\arctan y\) 可能跑出主值区间，此时原式要相差一个 \(\pm\pi\)，并非无条件恒等。例如 \(x=y=\sqrt3\) 时，左端为 \(2\pi/3\)，而右端为 \(\arctan(-\sqrt3)=-\pi/3\)。
+
+精确地说：
+\[
+\arctan x+\arctan y=
+\begin{cases}
+\arctan\dfrac{x+y}{1-xy},&xy<1,\\[1ex]
+\pi+\arctan\dfrac{x+y}{1-xy},&x>0,\ xy>1,\\[1ex]
+-\pi+\arctan\dfrac{x+y}{1-xy},&x<0,\ xy>1,
+\end{cases}
+\]
+当 \(xy=1\) 时左端为 \(\pm\pi/2\)（\(x,y\) 同号），右端写成分式无意义。类似地，
+\[
+\arctan x-\arctan y=
+\begin{cases}
+\arctan\dfrac{x-y}{1+xy},&xy>-1,\\[1ex]
+\pi+\arctan\dfrac{x-y}{1+xy},&x>0,\ xy<-1,\\[1ex]
+-\pi+\arctan\dfrac{x-y}{1+xy},&x<0,\ xy<-1,
+\end{cases}
+\]
+且 \(xy=-1\) 时左端为 \(\pm\pi/2\)。因此在条件 \(xy<1\)（加号）或 \(xy>-1\)（减号）下题中公式成立；推导只需比较两边正切，并用和角所在区间选出正确的分支。
+
+\problem{3. 双曲函数恒等式}
+
+\sol (1) 由双曲函数的加法公式
+\[
+\sinh(x\pm y)=\sinh x\cosh y\pm\cosh x\sinh y,\quad
+\cosh(x\pm y)=\cosh x\cosh y\pm\sinh x\sinh y.
+\]
+两式相除，并把分子、分母同除以 \(\cosh x\cosh y>0\)，得
+\[
+\tanh(x\pm y)
+=\frac{\tanh x\pm\tanh y}{1\pm\tanh x\tanh y}.
+\]
+(2) 记 \(u=\sinh^2x\ge0\)。由 \(\cosh^2x-\sinh^2x=1\)，有 \(\cosh^2x=1+u\)，且
+\(\cosh2x=1+2\sinh^2x=1+2u\)。于是
+\[
+\cosh^4(2x)+4=(1+2u)^4+4
+=16u^4+32u^3+24u^2+8u+5.
+\]
+另一方面
+\[
+(4\sinh^4x+1)(4\cosh^4x+1)
+=(4u^2+1)\bigl(4(1+u)^2+1\bigr)
+=16u^4+32u^3+24u^2+8u+5.
+\]
+两式相等，故恒等式成立。
+
+\problem{4. 反双曲函数恒等式}
+
+\sol 约定 \(\arsinh x=\ln(x+\sqrt{1+x^2})\)，\(\arcosh x=\ln(x+\sqrt{x^2-1})\)（\(x\ge1\)），
+\(\artanh x=\frac12\ln\frac{1+x}{1-x}\)（\(|x|<1\)）。
+
+(1) 令 \(u=x/\sqrt{1+x^2}\)。因 \(|u|<1\) 且
+\[
+\frac{1+u}{1-u}=\frac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}-x}
+=\frac{(\sqrt{1+x^2}+x)^2}{1}=e^{2\arsinh x},
+\]
+所以 \(\artanh u=\arsinh x\)。也可直接验证：若 \(t=\artanh u\)，则
+\(\tanh t=u\)，而 \(\cosh t=1/\sqrt{1-u^2}=\sqrt{1+x^2}\)，故 \(\sinh t=\tanh t\cosh t=x\)，由 \(\sinh\) 的严格单调性得 \(t=\arsinh x\)。
+
+(2) 当 \(|\cos2x|<1\)（即 \(x\notin\frac{\pi}{2}\mathbb Z\)）时
+\[
+-\artanh(\cos2x)
+=-\frac12\ln\frac{1+\cos2x}{1-\cos2x}
+=-\frac12\ln\frac{2\cos^2x}{2\sin^2x}
+=-\frac12\ln\cot^2x
+=\ln|\tan x|.
+\]
+
+(3) 题中前两个等式并非对一切 \(x>0\) 同时成立，应注明范围。令 \(x>0\)。首先
+\[
+\sqrt{1+\left(\frac{x^2-1}{2x}\right)^2}
+=\sqrt{\frac{(x^2+1)^2}{4x^2}}
+=\frac{x^2+1}{2x},
+\]
+所以由反双曲正弦定义
+\[
+\arsinh\frac{x^2-1}{2x}
+=\ln\left(\frac{x^2-1}{2x}+\frac{x^2+1}{2x}\right)=\ln x.
+\]
+其次，对 \(v=(x^2+1)/(2x)\ge1\)，
+\[
+\sqrt{v^2-1}=\frac{|x^2-1|}{2x},\qquad
+\arcosh v=
+\begin{cases}
+\ln x,&x\ge1,\\
+\ln(1/x)=-\ln x,&0<x<1.
+\end{cases}
+\]
+因此只有当 \(x\ge1\) 时才有 \(\ln x=\arcosh\frac{x^2+1}{2x}\)；当 \(0<x<1\) 时右端等于 \(-\ln x>0\)，而 \(\ln x<0\)，等式不成立。最后，对 \(x>0\)
+\[
+\frac{1+\frac{x^2-1}{x^2+1}}{1-\frac{x^2-1}{x^2+1}}=\frac{2x^2}{2}=x^2,
+\]
+故 \(\artanh\frac{x^2-1}{x^2+1}=\ln x\) 对一切 \(x>0\) 成立。综上，题中连等式应改为
+\[
+\ln x=\arsinh\frac{x^2-1}{2x}
+=\artanh\frac{x^2-1}{x^2+1},\qquad x>0,
+\]
+并在 \(x\ge1\) 时再加上中间项 \(\arcosh\frac{x^2+1}{2x}\)。
+
+\section{数列极限}
+
+\problem{1. 用极限定义说明有理数可逼近任意实数}
+
+\sol 任给 \(x\in\mathbb R\)。由阿基米德性质，对每个正整数 \(n\)，存在整数 \(k_n=\lfloor nx\rfloor\)，即 \(k_n\le nx<k_n+1\)。令 \(a_n=k_n/n\in\mathbb Q\)，则
+\[
+0\le x-a_n<\frac1n,\qquad\text{即}\qquad |a_n-x|<\frac1n.
+\]
+任给 \(\varepsilon>0\)，取 \(N=\lfloor1/\varepsilon\rfloor+1\)，则当 \(n>N\) 时
+\(|a_n-x|<1/n\le1/N<\varepsilon\)。按数列极限的 \(\varepsilon-N\) 定义，即得
+\(\lim_{n\to\infty}a_n=x\)。这证明了有理数集在实数集中稠密。
+
+\problem{2. 两数列的和与积的敛散性}
+
+\sol (1) 设 \(\{a_n\}\) 收敛、\(\{b_n\}\) 发散。若 \(\{a_n+b_n\}\) 收敛，则由收敛数列的差为收敛数列，
+\(b_n=(a_n+b_n)-a_n\) 应收敛，矛盾。因此 \(\{a_n+b_n\}\) 必发散。
+
+乘积没有一般结论。若 \(a_n\to A\ne0\)，且 \(\{a_nb_n\}\) 收敛，则
+\(b_n=(a_nb_n)/a_n\) 收敛，矛盾，故此时乘积必发散。若 \(A=0\)，乘积可能收敛、也可能发散：
+\[
+a_n=\frac1{n^2},\ b_n=n\ \Longrightarrow\ a_nb_n=\frac1n\to0;
+\qquad
+a_n=\frac1n,\ b_n=n^2\ \Longrightarrow\ a_nb_n=n\to\infty.
+\]
+（还可用 \(a_n\equiv0,b_n=n\) 说明乘积可恒为 \(0\)。）
+
+(2) 两者均发散时，和与积也都不能由条件决定。和的例子：
+\[
+a_n=n,\ b_n=-n\Rightarrow a_n+b_n=0\ \text{收敛};\qquad
+a_n=n,\ b_n=n\Rightarrow a_n+b_n=2n\ \text{发散}.
+\]
+积的例子：
+\[
+a_n=n,\ b_n=\frac1{n^2}\Rightarrow a_nb_n=\frac1n\to0\ \text{收敛};\qquad
+a_n=n,\ b_n=n\Rightarrow a_nb_n=n^2\ \text{发散}.
+\]
+所以“一个收敛一个发散”时和必发散、积不确定；“两个都发散”时和、积都不确定。
+
+\problem{3. 指出逐项取极限的错误并求和式的极限}
+
+\sol 错误在于：和的极限等于各极限之和，只对\textbf{固定有限个}收敛数列成立。这里项数随 \(n\) 增长，且每一项的极限虽然为 \(0\)，但项数也是无穷多；不能把极限号与随 \(n\) 变化的和号交换，更不能把 \(n\) 项分别取极限后仍当作 \(n\) 项相加。
+
+正确做法是把它看成黎曼和：
+\[
+\sum_{k=1}^n\frac1{n+k}
+=\frac1n\sum_{k=1}^n\frac1{1+k/n}.
+\]
+函数 \(g(t)=1/(1+t)\) 在 \([0,1]\) 上连续，故可积。取分点 \(t_k=k/n\)，由黎曼和定义
+\[
+\lim_{n\to\infty}\frac1n\sum_{k=1}^n\frac1{1+k/n}
+=\int_0^1\frac{\mathrm dt}{1+t}
+=\ln2.
+\]
+因此原式的正确极限是 \(\ln2\)，不是 \(0\)。
+
+\problem{4. 三个数列极限}
+
+\sol (1) 因 \(0<k/n\le1\)，有
+\[
+0<\frac{n!}{n^n}=\frac1n\cdot\frac2n\cdots\frac nn\le\frac1n,
+\]
+由夹逼原理得 \(\displaystyle\lim_{n\to\infty}\frac{n!}{n^n}=0\)。
+
+(2) 当 \(n\ge2\) 时，\(n!\) 的末 \(\lfloor n/2\rfloor\) 个因子都不小于 \(n/2\)，故
+\(n!\ge(n/2)^{n/2}\)，从而
+\[
+\sqrt[n]{n!}\ge\sqrt{n/2}\longrightarrow+\infty.
+\]
+于是 \(\displaystyle\lim_{n\to\infty}1/\sqrt[n]{n!}=0\)。
+
+(3) 取对数并写成指数：
+\[
+(n+1)^{1/\ln n}=\exp\!\left(\frac{\ln(n+1)}{\ln n}\right).
+\]
+又
+\[
+\frac{\ln(n+1)}{\ln n}=1+\frac{\ln(1+1/n)}{\ln n}\longrightarrow1,
+\]
+由指数函数的连续性，原极限为 \(e^1=e\)。
+
+\problem{5. 利用重要极限 \(\lim(1+1/n)^n=e\) 求极限}
+
+\sol (1)
+\[
+\left(1-\frac1n\right)^n
+=\left(\frac{n}{n-1}\right)^{-n}
+=\left[\left(1+\frac1{n-1}\right)^{n-1}\right]^{-1}
+\left(1+\frac1{n-1}\right)^{-1}
+\longrightarrow e^{-1}\cdot1=\frac1e.
+\]
+
+(2) 对 \(r=0\) 极限为 \(1=e^0\)。对 \(r\in\mathbb Q\setminus\{0\}\)，当 \(n\to\infty\) 时 \(r/n\to0\)，用等价无穷小 \(\ln(1+u)=u+o(u)\)（\(u\to0\)）：
+\[
+n\ln\left(1+\frac rn\right)
+=r\frac{\ln(1+r/n)}{r/n}\longrightarrow r.
+\]
+由指数连续性，
+\[
+\left(1+\frac rn\right)^n=\exp\!\left[n\ln\left(1+\frac rn\right)\right]\longrightarrow e^r.
+\]
+（\(r=0\) 时同样为 \(e^0=1\)。）
+
+(3) 注意
+\[
+\frac{1+1/n+1/n^2}{1+1/n}=1+\frac1{n(n+1)}.
+\]
+由 Bernoulli 不等式 \(1+u\le e^u\)（\(u\ge0\)），有
+\[
+1\le\left(1+\frac1{n(n+1)}\right)^n
+\le \exp\!\left(\frac{n}{n(n+1)}\right)
+=e^{1/(n+1)}\longrightarrow1.
+\]
+故
+\[
+\left(1+\frac1n+\frac1{n^2}\right)^n
+=\left(1+\frac1n\right)^n
+\left(1+\frac1{n(n+1)}\right)^n\longrightarrow e\cdot1=e.
+\]
+
+(4) 先估计对数的二阶展开。对 \(0<t\le1\)，由交错级数（或对几何级数积分）有
+\[
+t-\frac{t^2}{2}<\ln(1+t)<t-\frac{t^2}{2}+\frac{t^3}{3}.
+\]
+令 \(t=1/n\)，乘以 \(n^2\)，得
+\[
+-\frac12<n^2\left[\ln\left(1+\frac1n\right)-\frac1n\right]
+<-\frac12+\frac1{3n}.
+\]
+由夹逼原理，
+\[
+\lim_{n\to\infty}n^2\left(\ln\left(1+\frac1n\right)-\frac1n\right)=-\frac12.
+\]
+顺带验证题中提示：若记该数列为 \(L_n\)，则
+\(\frac12L_n=\frac12L_{2n}\to-\frac14\) 与右端一致；\(L_{2n}\) 是 \(L_n\) 的偶子列，故两者极限相同。这只是获得同一结果的另一条途径。
+
+\problem{6. 求和式与乘积式的极限}
+
+\sol (1) 由等比数列求和公式（\(|r|<1\)）
+\[
+\sum_{k=0}^n r^k=\frac{1-r^{n+1}}{1-r}\longrightarrow\frac1{1-r}.
+\]
+
+(2) 利用平方差公式反复化简：
+\[
+(1-r)\prod_{k=0}^n\left(1+r^{2^k}\right)=1-r^{2^{n+1}}.
+\]
+因 \(|r|<1\)，有 \(r^{2^{n+1}}\to0\)，故
+\[
+\prod_{k=0}^n\left(1+r^{2^k}\right)\longrightarrow\frac1{1-r}.
+\]
+不直接算极限也可看出与 (1) 相等：由上式
+\[
+\prod_{k=0}^n\left(1+r^{2^k}\right)
+=\frac{1-r^{2^{n+1}}}{1-r}
+=\sum_{j=0}^{2^{n+1}-1}r^j=:S_{2^{n+1}-1}.
+\]
+它是收敛的等比部分和数列 \(\{S_m\}\) 的一个子列，故与 \(\{S_m\}\) 有同一极限 \(1/(1-r)\)。
+
+(3) 因 \(1-1/k^2=(k-1)(k+1)/k^2\)，乘积望远镜消去：
+\[
+\prod_{k=2}^{n}\left(1-\frac1{k^2}\right)
+=\frac{(1)(3)}{2^2}\cdot\frac{(2)(4)}{3^2}\cdots\frac{(n-1)(n+1)}{n^2}
+=\frac{n+1}{2n}\longrightarrow\frac12.
+\]
+
+(4) 记 \(x_k=k/n^2\in(0,1/n]\)（\(1\le k\le n\)）。由 \(x-\frac{x^2}{2}\le\ln(1+x)\le x\)（\(x\ge0\)），
+\[
+\sum_{k=1}^n\frac{k}{n^2}-\frac12\sum_{k=1}^n\frac{k^2}{n^4}
+\le\ln\prod_{k=1}^n\left(1+\frac{k}{n^2}\right)
+\le\sum_{k=1}^n\frac{k}{n^2}.
+\]
+而
+\[
+\sum_{k=1}^n\frac{k}{n^2}=\frac{n(n+1)}{2n^2}\to\frac12,
+\qquad
+\frac12\sum_{k=1}^n\frac{k^2}{n^4}
+=\frac{n(n+1)(2n+1)}{12n^4}\to0.
+\]
+所以对数的极限为 \(1/2\)。由指数函数的连续性，
+\[
+\lim_{n\to\infty}\prod_{k=1}^n\left(1+\frac{k}{n^2}\right)=e^{1/2}=\sqrt e.
+\]
+
+\problem{7. 证明 \(\{\sin n\}\) 与 \(\{\tan n\}\) 发散}
+
+\sol (1) 反设 \(\sin n\to L\)。由和差化积（或正弦加法公式）
+\[
+\sin(n+2)=2\cos1\,\sin(n+1)-\sin n.
+\]
+令 \(n\to\infty\)，得 \(L=2\cos1\,L-L\)，即 \(2L(1-\cos1)=0\)。因 \(\cos1\ne1\)，故 \(L=0\)。再由
+\[
+\sin(n+1)=\sin n\cos1+\cos n\sin1
+\]
+可得
+\[
+\cos n=\frac{\sin(n+1)-\sin n\cos1}{\sin1}\longrightarrow0.
+\]
+于是 \(\sin^2n+\cos^2n\to0\)，与恒等式 \(\sin^2n+\cos^2n=1\) 矛盾。故 \(\{\sin n\}\) 发散。
+
+(2) 先排除有限极限。记 \(t_n=\tan n\)、\(\tau=\tan1\ne0\)。因 \(\pi\) 为无理数，整数 \(n\) 不会是 \(\pi/2\) 的整数倍，故每个 \(t_n\) 有定义，且
+\[
+t_{n+1}=\frac{t_n+\tau}{1-\tau t_n},
+\qquad\text{即}\qquad
+t_{n+1}(1-\tau t_n)=t_n+\tau.
+\]
+若 \(t_n\to A\in\mathbb R\)，在最后一式取极限得
+\(A(1-\tau A)=A+\tau\)，即 \(-\tau(A^2+1)=0\)，不可能。若 \(t_n\to+\infty\) 或 \(-\infty\)，把递推式写成
+\[
+t_{n+1}=\frac{1+\tau/t_n}{1/t_n-\tau}\longrightarrow-\frac1\tau
+\]
+（\(t_n\to\pm\infty\) 时均成立），这与 \(t_{n+1}\to\pm\infty\) 矛盾。有限极限和无穷极限都不可能，故 \(\{\tan n\}\) 发散。
+
+\section{函数的极限}
+
+\problem{1. 两个对数型极限}
+
+\sol (1) 当 \(x\to0^+\) 时 \(\ln x\to-\infty\)，而
+\[
+\ln(1-x)=-x+O(x^2).
+\]
+利用标准极限 \(\lim_{x\to0^+}x\ln x=0\)，得
+\[
+\ln x\ln(1-x)=x\ln x\left(\frac{\ln(1-x)}x\right)
+=x\ln x\left(-1+O(x)\right)\longrightarrow0.
+\]
+故所求极限为 \(0\)。
+
+(2) 令 \(t=-\ln x\)。当 \(x\to0^+\) 时 \(t\to+\infty\)，且 \(x=e^{-t}\)，所以
+\[
+x(-\ln x)^\alpha=t^\alpha e^{-t}.
+\]
+对任意实数 \(\alpha\)，取整数 \(m>\max\{\alpha,0\}\)。由指数函数的泰勒展开（或 \(e^t\ge t^m/m!\)），
+\[
+0\le t^\alpha e^{-t}\le \frac{m!}{t^{m-\alpha}}\longrightarrow0.
+\]
+故对任意 \(\alpha\in\mathbb R\)，原极限都是 \(0\)。
+
+\problem{2. 八个函数极限}
+
+\sol (1) 令 \(t=x-1\to0\)，则 \(\ln x=\ln(1+t)\sim t\)，且
+\(\tan(\frac{\pi x}{2})=\tan(\frac\pi2+\frac{\pi t}{2})=-\cot(\frac{\pi t}{2})\sim-\frac2{\pi t}\)。所以
+\[
+\lim_{x\to1}\ln x\tan\frac{\pi x}{2}
+=\lim_{t\to0}t\cdot\left(-\frac2{\pi t}\right)=-\frac2\pi.
+\]
+
+(2) 用麦克劳林展开（\(x\to0\)）：
+\[
+\sin^2x=x^2-\frac{x^4}{3}+O(x^6),\qquad \sin(x^2)=x^2+O(x^6),
+\]
+\[
+\tan^2x=x^2+\frac{2x^4}{3}+O(x^6),\qquad \tan(x^2)=x^2+O(x^6).
+\]
+于是分子为 \(-\frac{x^4}{3}+O(x^6)\)，分母为 \(\frac{2x^4}{3}+O(x^6)\)，故所求极限为
+\[
+\frac{-1/3}{2/3}=-\frac12.
+\]
+
+(3) 令 \(u=\pi/2-x\to0^+\)，则 \(\sin x=\cos u\)，\(\tan x=\cot u\)。取对数：
+\[
+\tan x\ln(\sin x)=\frac{\ln\cos u}{\tan u}.
+\]
+由 \(\ln\cos u=-\frac{u^2}{2}+O(u^4)\)、\(\tan u=u+O(u^3)\)，上式等于
+\(-\frac u2+O(u^3)\to0\)。故由指数连续性，原极限为 \(e^0=1\)。
+
+(4) 令 \(t=1/x\to0^+\)。利用 \(\tan(\pi/4+t)=\frac{1+\tan t}{1-\tan t}=1+2t+O(t^2)\)，有
+\[
+\ln\tan\left(\frac\pi4+t\right)=2t+O(t^2).
+\]
+因此
+\[
+x\ln\tan\left(\frac\pi4+\frac1x\right)
+=\frac1t\left(2t+O(t^2)\right)\longrightarrow2,
+\]
+原极限为 \(e^2\)。
+
+(5) 记
+\(A(x)=\sin x+\cos x-\ln(1+x)\)。先用展开式
+\[
+\sin x=x-\frac{x^3}{6}+O(x^5),\quad
+\cos x=1-\frac{x^2}{2}+O(x^4),\quad
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}+O(x^4)
+\]
+得 \(A(x)=1-\frac{x^3}{2}+O(x^4)\)，从而
+\(\ln A(x)=-\frac{x^3}{2}+O(x^4)\)。又 \(x-\sin x=\frac{x^3}{6}+O(x^5)\)。于是
+\[
+\frac{\ln A(x)}{x-\sin x}\longrightarrow
+\frac{-1/2}{1/6}=-3,
+\]
+故原极限为 \(e^{-3}\)。
+
+(6) 设 \(a>0\)，\(\sin a\ne0\)，以保证在 \(a\) 附近 \(\ln x\) 与 \(\ln\sin x\) 有定义。令 \(x=a+h\)，则
+\[
+\ln\frac{\sin(a+h)}{\sin a}
+=\ln\left(1+\frac{\sin(a+h)-\sin a}{\sin a}\right)
+=\cot a\,h+O(h^2),
+\]
+而 \(\ln(a+h)-\ln a=h/a+O(h^2)\)。因此
+\[
+\frac{\ln\sin x-\ln\sin a}{\ln x-\ln a}\longrightarrow\frac{\cot a}{1/a}=a\cot a,
+\]
+原极限为 \(e^{a\cot a}\)。
+
+(7) 令 \(u=\pi-\arccos x\)。当 \(x\to-1^+\) 时 \(u\to0^+\)，且
+\(x=\cos(\pi-u)=-\cos u\)，所以 \(1+x=1-\cos u\)。于是
+\[
+\frac1{(\pi-\arccos x)^2}-\frac1{2(1+x)}
+=\frac1{u^2}-\frac1{2(1-\cos u)}.
+\]
+利用 \(1-\cos u=\frac{u^2}{2}-\frac{u^4}{24}+O(u^6)\)，
+\[
+\frac1{2(1-\cos u)}
+=\frac1{u^2}\cdot\frac1{1-u^2/12+O(u^4)}
+=\frac1{u^2}\left(1+\frac{u^2}{12}+O(u^4)\right).
+\]
+故原式为 \(-\frac1{12}+O(u^2)\to-\frac1{12}\)。
+
+(8) 令 \(t=\ln x\to0\)，则 \(x=e^t\)，\(1-x=1-e^t\)。于是原式为
+\[
+\frac{e^{-t}}{t^2}-\frac1{(1-e^t)^2}.
+\]
+由 \(e^{-t}=1-t+\frac{t^2}{2}+O(t^3)\)，第一项为
+\(\frac1{t^2}-\frac1t+\frac12+O(t)\)。又
+\(1-e^t=-t-\frac{t^2}{2}-\frac{t^3}{6}+O(t^4)\)，故
+\[
+\frac1{(1-e^t)^2}
+=\frac1{t^2}\cdot\frac1{(1+t/2+t^2/6+O(t^3))^2}
+=\frac1{t^2}-\frac1t+\frac5{12}+O(t).
+\]
+两式相减，得极限为 \(\frac12-\frac5{12}=\frac1{12}\)。
+
+\problem{3. 间断点及其类型}
+
+\sol (1) \(f(x)=1/\ln x+1/(1-x)\)，在 \((0,1)\) 内连续。\(x=0\) 与 \(x=1\) 是公式的奇点。
+
+\(x\to0^+\) 时 \(1/\ln x\to0\)，\(1/(1-x)\to1\)，故右极限为 \(1\)；若补充定义 \(f(0)=1\)，则 \(x=0\) 是可去间断点。
+
+\(x\to1^-\) 时，令 \(t=1-x\to0^+\)，则
+\(\ln x=\ln(1-t)=-t-\frac{t^2}{2}+O(t^3)\)，从而
+\[
+\frac1{\ln x}+\frac1{1-x}
+=\frac1{-t(1+t/2+O(t^2))}+\frac1t
+=\left(-\frac1t+\frac12+O(t)\right)+\frac1t\longrightarrow\frac12.
+\]
+若补充定义 \(f(1)=1/2\)，则 \(x=1\) 也是可去间断点。除此之外没有间断点。
+
+(2) \(g(x)=1/\ln^2x-1/(1-x)^2\)，在 \((0,1)\) 内连续。\(x\to0^+\) 时第一项趋于 \(0\)，第二项趋于 \(1\)，故右极限为 \(1\)，\(x=0\) 为可去间断点（补充定义 \(g(0)=1\)）。
+
+\(x\to1^-\) 时令 \(t=1-x\to0^+\)。由
+\(\ln(1-t)=-t(1+\frac t2+\frac{t^2}{3}+O(t^3))\)，
+\[
+\frac1{\ln^2(1-t)}
+=\frac1{t^2}\left(1-t+\frac1{12}t^2+O(t^3)\right)
+=\frac1{t^2}-\frac1t+\frac1{12}+O(t).
+\]
+减去 \(1/t^2\) 后得到 \(-1/t+O(1)\to-\infty\)。故 \(x=1\) 是无穷间断点（第二类）。
+
+(3) \(h(x)=(\lfloor1/x\rfloor)^{-1}\)。当 \(x\ne0\) 且 \(1/x\notin\mathbb Z\) 的局部，\(\lfloor1/x\rfloor\) 为常数，故函数连续。在 \(x=0\) 处，无论 \(x\to0^+\) 还是 \(x\to0^-\)，都有 \(|1/x|\to+\infty\)，从而 \(|\lfloor1/x\rfloor|\to+\infty\)，故 \(h(x)\to0\)。所以 \(x=0\) 是可去间断点，补充定义 \(h(0)=0\) 后连续。
+
+在 \(x=1/k\)（\(k\in\mathbb N^+\)，且 \(1/k\in[-1,1]\)）处发生跳跃：
+\[
+\lim_{x\to(1/k)^-}h(x)=\frac1k=h(1/k),\qquad
+\lim_{x\to(1/k)^+}h(x)=\frac1{k-1}\quad(k\ge2).
+\]
+所以 \(x=1/k\)（\(k=2,3,\dots\)）是跳跃间断点（第一类）；\(x=1\) 是左连续的端点。
+
+在 \(x=-1/k\)（\(k\in\mathbb N^+\)）处，
+\[
+\lim_{x\to(-1/k)^+}h(x)=-\frac1{k+1}\quad(k\ge1),\qquad
+\lim_{x\to(-1/k)^-}h(x)=-\frac1k=h(-1/k).
+\]
+因此 \(x=-1/k\)（\(k\ge2\)）为跳跃间断点；\(x=-1\)（\(k=1\)）作为区间左端点，右极限 \(-1/2\ne h(-1)=-1\)，也是跳跃间断。所有跳跃点之外没有其他间断点。
+
+(4) 设 \(n\in\mathbb N^+\) 固定，
+\[
+F_n(x)=\left(x^2-\frac1{n^2\pi^2}\right)\csc\frac1x.
+\]
+\(\sin(1/x)=0\) 当且仅当 \(x=1/(k\pi)\ne0\) (\(k\in\mathbb Z\setminus\{0\}\))，这些点以及 \(x=0\) 是公式的奇点；其余点连续。
+
+在 \(x=1/(k\pi)\) 附近，写 \(x=x_0+t\)，则
+\[
+\sin\frac1x=\sin\left(k\pi-\frac{t}{x_0^2}+O(t^2)\right)
+=(-1)^{k+1}\frac{t}{x_0^2}+O(t^2)
+=(-1)^{k+1}k^2\pi^2t+O(t^2).
+\]
+若 \(k\ne\pm n\)，则 \(x_0^2-1/(n^2\pi^2)\ne0\)，乘上发散到无穷的 \(\csc(1/x)\) 后仍为无穷大量，故是无穷间断点。
+
+若 \(k=\pm n\)，则因子 \(x^2-x_0^2=(x-x_0)(x+x_0)\) 正好消去一阶零点。例如在 \(x_0=1/(n\pi)\)，
+\[
+F_n(x_0+t)
+=\frac{(x_0+t)^2-x_0^2}{\sin(1/(x_0+t))}
+\longrightarrow\frac{2x_0}{(-1)^{n+1}n^2\pi^2}
+=\frac{2(-1)^{n+1}}{n^3\pi^3}.
+\]
+在 \(x_0=-1/(n\pi)\) 时同理得
+\[
+\lim F_n(x)=\frac{2(-1)^n}{n^3\pi^3}.
+\]
+故在 \(x=\pm1/(n\pi)\) 是可去间断点，补充定义
+\[
+F_n\!\left(\frac{\pm1}{n\pi}\right)
+=\pm\frac{2(-1)^{n+1}}{n^3\pi^3}
+\]
+后即连续。
+
+最后 \(x=0\) 是第二类振荡间断点：沿 \(x_m=1/(2m\pi+\pi/2)\to0^+\) 有 \(\sin(1/x_m)=1\)，\(F_n(x_m)\to-1/(n^2\pi^2)\)；而沿 \(y_m=1/(m\pi)\to0\) 有 \(|F_n(y_m)|\to+\infty\)，故右极限不存在且无界（左极限同样不存在）。
+
+\problem{4. 四个函数在 \(0\) 与 \(\infty\) 处的阶}
+
+\sol 约定 \(x\to0\) 时比较对象为 \(|x|^\alpha\)，\(x\to+\infty\) 时比较对象为 \(x^\alpha\)（实际按 \(x\to\infty\) 的双向绝对值理解）。结论列表如下；表中“\(o(x^\alpha)\)”均指相应极限点处的渐近关系。
+
+\begin{center}
+\small
+\begin{tabular}{p{14mm}p{47mm}p{49mm}}
+\toprule
+函数 & \(x\to0\) & \(x\to+\infty\)\\
+\midrule
+\(x\sin x\) & \(x^2+o(x^2)\)，二阶无穷小 &
+无有限极限；\(=O(x)\)，且 \(=o(x^\alpha)\) 当且仅当 \(\alpha>1\)\\[1ex]
+\(x\sin(1/x)\) & 一阶无穷小但无等价阶：\(=O(x)\)，非 \(o(x)\)；
+\(=o(x^\alpha)\) 当 \(\alpha<1\) &
+\(\to1\)，零阶（\(=O(1)\)，非 \(o(1)\)）\\[1ex]
+\(\dfrac{\sin x}{x}\) & \(\to1\)，零阶（\(=O(1)\)，非 \(o(1)\)） &
+一阶无穷小但无等价阶：\(=O(x^{-1})\)，非 \(o(x^{-1})\)；
+\(=o(x^\alpha)\) 当 \(\alpha>-1\)\\[1ex]
+\(\dfrac1x\sin\dfrac1x\) & 无界振荡，非无穷小；\(=O(x^{-1})\)，非 \(o(x^{-1})\)；
+\(=o(x^\alpha)\) 当 \(\alpha<-1\) &
+二阶无穷小：\(\sim x^{-2}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent 逐项说明：
+
+(i) \(x\sin x\to0\) 且 \(x\sin x\sim x^2\)，故是二阶无穷小（\(o(1)\)）。当 \(x\to\infty\) 时它无界振荡；因 \(|\sin x|\le1\)，有 \(O(x)\)，但沿 \(\sin x=\pm1\) 的峰点不能得到 \(o(x)\)；当 \(\alpha>1\) 时 \(|x\sin x|/x^\alpha\le x^{1-\alpha}\to0\)，所以 \(=o(x^\alpha)\)。
+
+(ii) \(x\sin(1/x)\to0\)，且 \(|x\sin(1/x)|\le|x|\)。若它与 \(C|x|^\alpha\) 同阶，则
+\(x\sin(1/x)/|x|^\alpha=x^{1-\alpha}\sin(1/x)\)。当 \(\alpha=1\) 时此比在 \([-1,1]\) 内振荡无极限；当 \(\alpha<1\) 时它趋于 \(0\)；当 \(\alpha>1\) 时它无界。因此不存在等价幂阶。它是最优的 \(O(x)\)，且对每个 \(\alpha<1\) 是 \(o(x^\alpha)\)。在无穷远，由 \(\sin(1/x)\sim1/x\) 得 \(x\sin(1/x)\to1\)，是零阶量。
+
+(iii) \(\sin x/x\to1\)，故在 \(0\) 处为零阶量。在无穷远它是无穷小，但
+\((\sin x/x)/x^{-1}=\sin x\) 无极限，故没有形如 \(Cx^\alpha\)（\(\alpha\ne-1\)）的等价阶：它与 \(x^{-1}\) 的比值振荡。最优上界是 \(|f(x)|\le1/|x|\)，即 \(O(x^{-1})\)；而 \(\alpha>-1\) 时 \(|\sin x|/x^{1+\alpha}\le x^{-(1+\alpha)}\to0\)，故 \(=o(x^\alpha)\)。
+
+(iv) \(\frac1x\sin\frac1x\)。当 \(x\to0\) 时它无界（取 \(\sin(1/x)=1\) 的序列即得 \(1/x\)），且沿 \(\sin(1/x)=0\) 的点为 \(0\)，故无极限、不是无穷小。其精确上界为 \(\le|x|^{-1}\)，为 \(O(x^{-1})\)；比值 \(x^{-1}\sin(1/x)/x^{-1}=\sin(1/x)\) 不趋于 \(0\)，故不是 \(o(x^{-1})\)。对 \(\alpha<-1\)，比值为 \(x^{-1-\alpha}\sin(1/x)\)，其绝对值 \(\le x^{-1-\alpha}\to0\)，故 \(=o(x^\alpha)\)。在无穷远，由 \(\sin(1/x)\sim1/x\) 得 \(\frac1x\sin\frac1x\sim x^{-2}\)，是二阶无穷小。
+
+\problem{5. 由高阶展开用极限确定 \(A,B\)}
+
+\sol 这里只用三角恒等式及已知的 \(\sin t/t\to1\)，不引入微分。利用 \(1-\cos t\sim t^2/2\) 可在等式两边比较系数。
+
+(1) 由二倍角公式 \(\cos2x=2\cos^2x-1\)。把已知
+\(\cos x=1-\frac{x^2}{2}+Ax^4+o(x^4)\) 平方：
+\[
+\cos^2x
+=1-x^2+\left(\frac14+2A\right)x^4+o(x^4).
+\]
+故
+\[
+\cos2x=1-2x^2+\left(\frac12+4A\right)x^4+o(x^4).
+\]
+另一方面在给定展开式中把 \(x\) 换成 \(2x\)：
+\[
+\cos2x=1-\frac{(2x)^2}{2}+A(2x)^4+o(x^4)
+=1-2x^2+16Ax^4+o(x^4).
+\]
+两式相减，\(o(x^4)\) 抵消，得
+\(\bigl(\frac12+4A-16A\bigr)x^4=o(x^4)\)。两边除以 \(x^4\) 并令 \(x\to0\)，得
+\(\frac12-12A=0\)，所以 \(A=1/24\)。
+
+(2) 由 \(\sin2x=2\sin x\cos x\)。左边用给定展开式（把 \(x\) 换成 \(2x\)）：
+\[
+\sin2x=2x-\frac{4}{3}x^3+32Bx^5+o(x^5).
+\]
+右边先算乘积：
+\[
+\sin x\cos x
+=\left(x-\frac{x^3}{6}+Bx^5+o(x^5)\right)
+\left(1-\frac{x^2}{2}+Ax^4+o(x^4)\right)
+\]
+\[
+=x-\left(\frac12+\frac16\right)x^3
++\left(A+\frac1{12}+B\right)x^5+o(x^5)
+=x-\frac23x^3+\left(\frac18+B\right)x^5+o(x^5)
+\]
+（因为 \(A=1/24\)，所以 \(A+\frac1{12}=\frac18\)）。乘以 \(2\)，得
+\[
+2\sin x\cos x=2x-\frac43x^3+\left(\frac14+2B\right)x^5+o(x^5).
+\]
+与左边的 \(\sin2x\) 比较 \(x^5\) 项系数：
+\(\frac14+2B=32B\)，故 \(B=1/120\)。因此
+\[
+A=\frac1{24},\qquad B=\frac1{120}.
+\]
+
+\problem{6. 等价主项}
+
+\sol 以下等式均为 \(x\to0\) 时的渐近等价或带 \(o\) 的展开。
+
+(1) 写 \(x^x=e^{x\ln x}\)、\(x^{\sin x}=e^{\sin x\ln x}\)，则
+\[
+x^x-x^{\sin x}
+=e^{\sin x\ln x}\left(e^{(x-\sin x)\ln x}-1\right).
+\]
+因 \(\sin x\ln x\to0\)、\((x-\sin x)\ln x\sim\frac{x^3}{6}\ln x\to0\)，故
+\(e^{\sin x\ln x}\to1\)，\(e^{(x-\sin x)\ln x}-1\sim (x-\sin x)\ln x\)。又 \(x-\sin x\sim x^3/6\)，所以
+\[
+x^x-x^{\sin x}\sim \frac{x^3}{6}\ln x\qquad(x\to0^+).
+\]
+（由于对数因子，它不是形如 \(Cx^\alpha\) 的主项，但确为等价无穷小。）
+
+(2) 记
+\[
+u=\frac{\ln(1+x)}x=1-\frac x2+O(x^2),\qquad
+G(u)=e^{e^u}-e^{eu}.
+\]
+原式就是 \(G(u)\)。直接求导：
+\(G(1)=0\)，\(G'(u)=e^{e^u}e^u-e\,e^{eu}\)，故 \(G'(1)=e^{e+1}-e^{e+1}=0\)；
+\[
+G''(u)=e^{e^u}\bigl(e^{2u}+e^u\bigr)-e^2e^{eu},
+\qquad G''(1)=e^e(e^2+e)-e^2e^e=e^{e+1}.
+\]
+由带 Peano 余项的 Taylor 公式，
+\[
+G(u)=\frac12G''(1)(u-1)^2+o((u-1)^2)
+=\frac{e^{e+1}}2\left(-\frac x2\right)^2+o(x^2)
+=\frac{e^{e+1}}8x^2+o(x^2).
+\]
+故等价主项为 \(\displaystyle \frac{e^{e+1}}8x^2\)。
+
+(3) 令 \(x>0\) 趋于 \(0^+\)。由 \(\cos(x^{3/2})=1-\frac{x^3}{2}+\frac{x^6}{24}+o(x^6)\)。又
+\[
+(\cos x)^{\sin x}=\exp\bigl(\sin x\ln\cos x\bigr),
+\]
+而
+\[
+\ln\cos x=-\frac{x^2}{2}-\frac{x^4}{12}+O(x^6),\qquad
+\sin x=x-\frac{x^3}{6}+O(x^5).
+\]
+相乘时 \(x^5\) 项相消：
+\[
+\sin x\ln\cos x
+=-\frac{x^3}{2}+O(x^7).
+\]
+故
+\((\cos x)^{\sin x}=1-\frac{x^3}{2}+\frac{x^6}{8}+O(x^7)\)。于是
+\[
+\cos(x^{3/2})-(\cos x)^{\sin x}
+=\left(1-\frac{x^3}{2}+\frac{x^6}{24}+o(x^6)\right)
+-\left(1-\frac{x^3}{2}+\frac{x^6}{8}+o(x^6)\right)
+\sim-\frac{x^6}{12}.
+\]
+
+(4) 用 \(\tan t=t+\frac{t^3}{3}+\frac{2t^5}{15}+\frac{17t^7}{315}+O(t^9)\) 及正弦展开，逐次复合到 \(x^7\)：
+\[
+\tan(\sin x)=x+\frac{x^3}{6}-\frac{x^5}{40}-\frac{107}{5040}x^7+O(x^9),
+\]
+\[
+\sin(\tan x)=x+\frac{x^3}{6}-\frac{x^5}{40}-\frac{55}{1008}x^7+O(x^9).
+\]
+相减时 \(x,x^3,x^5\) 项全消去，且
+\[
+-\frac{107}{5040}-\left(-\frac{55}{1008}\right)
+=\frac{-107+275}{5040}=\frac{168}{5040}=\frac1{30}.
+\]
+故 \(\tan(\sin x)-\sin(\tan x)\sim \frac{x^7}{30}\)。
+
+(5) 由 \(\artanh x=x+\frac{x^3}{3}+\frac{x^5}{5}+O(x^7)\)、\(\tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+O(x^7)\)，
+\[
+\artanh x-\tan x
+=\left(\frac15-\frac2{15}\right)x^5+O(x^7)
+=\frac{x^5}{15}+O(x^7),
+\]
+故等价主项为 \(\frac{x^5}{15}\)。
+
+(6) 记 \(t=x^2\)。直接展开。由
+\[
+\sqrt{1+t}=1+\frac t2-\frac{t^2}{8}+\frac{t^3}{16}+O(t^4),
+\]
+\[
+\sqrt{1-t}=1-\frac t2-\frac{t^2}{8}-\frac{t^3}{16}+O(t^4),
+\]
+可得
+\[
+\ln\frac{2+\sqrt{1+t}}2
+=\frac t4-\frac{3t^2}{32}+\frac{5t^3}{96}+O(t^4),
+\]
+\[
+\ln\frac{2+\sqrt{1-t}}2
+=-\frac t4-\frac{3t^2}{32}-\frac{5t^3}{96}+O(t^4).
+\]
+相减后 \(t^2\) 项相消：
+\[
+\ln\frac{1+\sqrt{1+x^2}}{1+\sqrt{1-x^2}}
+=\frac t2+\frac{5t^3}{48}+O(t^4).
+\]
+减去 \(t/2=x^2/2\)，得
+\[
+\ln\frac{1+\sqrt{1+x^2}}{1+\sqrt{1-x^2}}-\frac{x^2}{2}
+=\frac5{48}x^6+o(x^6),
+\]
+故等价主项为 \(\frac5{48}x^6\)。
+
+\section{微分与导数}
+
+\problem{1. 可微偶函数在 \(0\) 处的导数}
+
+\sol 由 \(f\) 为偶函数，\(f(-h)=f(h)\) 且 \(f(0)\) 有定义，\(f'(0)\) 存在，故
+\[
+f'(0)=\lim_{h\to0^+}\frac{f(h)-f(0)}h.
+\]
+另一方面令 \(h>0\)，由偶性
+\[
+\frac{f(-h)-f(0)}{-h}
+=-\frac{f(h)-f(0)}h.
+\]
+左端当 \(h\to0^+\) 时正是 \(f'(0)\)（导数存在时左右极限相同），右端趋于
+\(-f'(0)\)。所以 \(f'(0)=-f'(0)\)，从而 \(f'(0)=0\)。
+
+\problem{2. 两个导函数及“导数为零”的解释}
+
+\sol (1) 在 \(\cos x-\cos(x+a)\ne0\) 处，由和差化积
+\[
+\sin x+\sin(x+a)=2\sin\left(x+\frac a2\right)\cos\frac a2,
+\]
+\[
+\cos x-\cos(x+a)=2\sin\left(x+\frac a2\right)\sin\frac a2.
+\]
+二者相除得
+\[
+f(x)=\cot\frac a2
+\]
+（只要 \(\sin(x+a/2)\ne0\)；若同时 \(\sin(a/2)=0\)，原式恒为“\(0/0\)”而无定义，除这些点外 \(f\) 为常值）。因此在自然定义域内
+\[
+f'(x)=0.
+\]
+这一函数在其自然定义域内实际上是常值的限制，只是定义域被挖去了一列点
+\(x=-a/2+k\pi\)，并不包含任何使原分母为零的点。导数处处为 \(0\) 只能保证在定义域的每个区间上为常数，不能单凭此断言定义域整体上的常数性。
+
+(2) 在 \(x\ne-1\) 时令 \(y=(1-x)/(1+x)\)。直接求导：
+\[
+\frac{\mathrm d}{\mathrm dx}\arctan x=\frac1{1+x^2},
+\]
+\[
+\frac{\mathrm d}{\mathrm dx}\arctan\frac{1-x}{1+x}
+=\frac1{1+y^2}\cdot\frac{-2}{(1+x)^2}
+=-\frac{2}{(1+x)^2}\cdot\frac{(1+x)^2}{2(1+x^2)}
+=-\frac1{1+x^2}.
+\]
+（这里用了 \(1+y^2=\frac{2(1+x^2)}{(1+x)^2}\)。）故 \(g'(x)=0\)（\(x\ne-1\)）。
+
+然而 \(g\) 的定义域 \(\mathbb R\setminus\{-1\}\) 不连通。由前面的恒等式，
+\[
+g(x)=\begin{cases}
+\pi/4,&x>-1,\\
+-3\pi/4,&x<-1.
+\end{cases}
+\]
+在 \(x=-1\) 处没有定义，左右两侧的常值不同。所以 \(g\) 不是其整个自然定义域上的常函数；这正说明“导数为零”只能推出局部常值，必须有连通区间才能推出整体常值。
+
+\problem{3. 两个函数的微分}
+
+\sol 以下均在 \(\ln\) 和分式有意义的区域内计算。
+
+(1) 设 \(y=\log_{g(x)}f(x)=\dfrac{\ln f(x)}{\ln g(x)}\)，其中 \(f(x)>0,g(x)>0,g(x)\ne1\)。由商的求导法则
+\[
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{(f'/f)\ln g-(\ln f)(g'/g)}{(\ln g)^2}.
+\]
+乘以 \(\mathrm dx\) 得
+\[
+\mathrm dy
+=\frac{g(x)f'(x)\ln g(x)-f(x)g'(x)\ln f(x)}
+{f(x)g(x)[\ln g(x)]^2}\,\mathrm dx.
+\]
+(2) 设 \(y=\arctan(f/g)\)，\(g(x)\ne0\)。由链式法则和商的求导法则，
+\[
+y'=\frac1{1+(f/g)^2}\cdot\frac{f'g-fg'}{g^2}
+=\frac{g f'-f g'}{f^2+g^2}.
+\]
+故
+\[
+\mathrm dy=\frac{g(x)f'(x)-f(x)g'(x)}{f(x)^2+g(x)^2}\,\mathrm dx.
+\]
+
+\problem{4. 三个与 \(x=0\) 处导数有关的命题}
+
+\sol (1) 已知 \(f\) 在 \(0\) 连续，故 \(f(x)\to f(0)\)。又
+\[
+f(x)=x\cdot\frac{f(x)}x\longrightarrow0\cdot A=0,
+\]
+所以 \(f(0)=0\)。于是
+\[
+f'(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}
+=\lim_{x\to0}\frac{f(x)}x=A.
+\]
+
+(2) 由条件，对任意 \(\varepsilon>0\) 存在 \(\delta>0\)，当 \(0<|t|<\delta\) 时
+\[
+\bigl|f(2t)-f(t)-At\bigr|\le\varepsilon|t|.
+\]
+固定 \(0<|x|<\delta\)，对 \(j=1,2,\dots,n\) 取 \(t=x/2^j\)，有
+\[
+f\left(\frac{x}{2^{j-1}}\right)-f\left(\frac{x}{2^j}\right)
+=A\frac{x}{2^j}+r_j,\qquad |r_j|\le\varepsilon\frac{|x|}{2^j}.
+\]
+从 \(j=1\) 到 \(n\) 求和：
+\[
+f(x)-f(x/2^n)
+=Ax\left(1-\frac1{2^n}\right)+\sum_{j=1}^n r_j.
+\]
+令 \(n\to\infty\)。由 \(f\) 在 \(0\) 连续，\(f(x/2^n)\to f(0)\)；而
+\(\sum_{j=1}^\infty|r_j|\le\varepsilon|x|\)。故
+\[
+\left|f(x)-f(0)-Ax\right|\le\varepsilon|x|.
+\]
+此式对任意 \(\varepsilon>0\) 和充分小的 \(x\) 成立，所以
+\(\lim_{x\to0}[f(x)-f(0)]/x=A\)，即 \(f'(0)=A\)。
+
+(3) \textbf{按题面“只设连续”的条件，这个命题不成立。} 反例：
+\(f(x)=|x|\) 在 \(0\) 连续，且
+\[
+\frac{f(x)-f(-x)}x=\frac{|x|-|x|}x=0\longrightarrow0,
+\]
+但 \(f'(0)\) 不存在，更不可能等于 \(0/2=0\)。
+
+若再设 \(f'(0)\) 存在，则结论成立。事实上当 \(x\to0\) 时
+\[
+\frac{f(x)-f(-x)}x
+=\frac{f(x)-f(0)}x+\frac{f(-x)-f(0)}{-x}
+\longrightarrow f'(0)+f'(0)=2f'(0),
+\]
+故 \(2f'(0)=A\)，即 \(f'(0)=A/2\)。题面应补上“且 \(f'(0)\) 存在”，或把结论改成“若 \(f'(0)\) 存在，则……”。
+
+\problem{5. 两个累次极限相等说明什么}
+
+\sol 在通常的“两个内层极限都存在、\(f\) 在 \(x_0\) 连续、\(f\) 在 \(x_0\) 附近可导”的前提下，右端为
+\[
+\lim_{x\to x_0}\lim_{\D x\to0}\frac{f(x+\D x)-f(x)}{\D x}
+=\lim_{x\to x_0}f'(x),
+\]
+左端为
+\[
+\lim_{\D x\to0}\lim_{x\to x_0}\frac{f(x+\D x)-f(x)}{\D x}
+=\lim_{\D x\to0}\frac{f(x_0+\D x)-f(x_0)}{\D x}
+=f'(x_0).
+\]
+因此等式成立恰好表示：导函数 \(f'\) 在 \(x_0\) 处的极限存在并等于 \(f'(x_0)\)，即 \(f'\) 在 \(x_0\) 连续，\(f\) 在 \(x_0\) 处是 \(C^1\)（连续可微）的。物理/分析意义是“求导运算与取极限可以交换次序”。
+
+\note 若不假设 \(f\) 在 \(x_0\) 连续，仅有累次极限相等并不能推出上述结论。例如 \(f(x)=\sgn x\) 在 \(x_0=0\) 处有跳跃，但在 \(x\ne0\) 时 \(f'(x)=0\)，两个累次极限（在避开使差商无定义的点后）都可以是 \(0\)，而 \(f'(0)\) 不存在。因此必须把连续性（或等价的、保证第一重极限为 \(f'(x_0)\) 的条件）作为前提。
+
+\problem{6. 反函数的二阶、三阶导数}
+
+\sol 设 \(y=f(x)\)，\(x=\varphi(y)=f^{-1}(y)\)，且 \(f'(x)\ne0\)。由反函数求导法则
+\[
+\varphi'(y)=\frac1{f'(x)}.
+\]
+再对 \(y\) 求导，并用链式法则 \(\dfrac{\mathrm d}{\mathrm dy}=\dfrac1{f'(x)}\dfrac{\mathrm d}{\mathrm dx}\)：
+\[
+\varphi''(y)
+=\frac1{f'(x)}\frac{\mathrm d}{\mathrm dx}\bigl[f'(x)^{-1}\bigr]
+=\frac1{f'}\left(-\frac{f''}{(f')^2}\right)
+=-\frac{f''}{(f')^3}.
+\]
+继续求导：
+\[
+\varphi'''(y)
+=\frac1{f'}\frac{\mathrm d}{\mathrm dx}\left[-\frac{f''}{(f')^3}\right]
+=\frac1{f'}\left[-\frac{f'''}{(f')^3}
++\frac{3(f'')^2}{(f')^4}\right]
+=\frac{3(f'')^2-f'f'''}{(f')^5}.
+\]
+以上右端都在 \(x=f^{-1}(y)\) 处取值。
+
+\problem{7. 三个函数的 \(n\) 阶导数}
+
+\sol (1) 因
+\[
+\frac{x^n}{1-x}=\frac1{1-x}-(1+x+\cdots+x^{n-1}),
+\]
+后一多项式次数 \(n-1\)，其 \(n\) 阶导数为 \(0\)。又
+\(\bigl((1-x)^{-1}\bigr)^{(m)}=m!(1-x)^{-(m+1)}\)（可由归纳法验证），故
+\[
+\left(\frac{x^n}{1-x}\right)^{(n)}=\frac{n!}{(1-x)^{n+1}}.
+\]
+
+(2) 用 Leibniz 公式
+\(\displaystyle (uv)^{(n)}=\sum_{k=0}^n\binom nk u^{(k)}v^{(n-k)}\)。
+取 \(u=x^{n-1}\)，\(v=\ln x\)。当 \(j\ge1\) 时 \(v^{(j)}=(-1)^{j-1}(j-1)!x^{-j}\)，且
+\(u^{(k)}=\frac{(n-1)!}{(n-1-k)!}x^{n-1-k}\)（\(0\le k\le n-1\)），\(u^{(n)}=0\)。故
+\[
+\left(x^{n-1}\ln x\right)^{(n)}
+=\sum_{k=0}^{n-1}\binom nk
+\frac{(n-1)!}{(n-1-k)!}x^{n-1-k}
+\cdot(-1)^{n-k-1}(n-k-1)!x^{-(n-k)}.
+\]
+注意 \((n-k-1)!=(n-1-k)!\)，\(x\) 的幂次为 \(-1\)，且
+\(\binom nk(-1)^{n-k-1}\) 对 \(k=0,\dots,n-1\) 求和等于
+\(1-\sum_{j=0}^n(-1)^j\binom nj=1\)。所以
+\[
+\left(x^{n-1}\ln x\right)^{(n)}=\frac{(n-1)!}{x}.
+\]
+
+(3) 令 \(z=e^x\sin x=\operatorname{Im}e^{(1+i)x}\)。由
+\(e^{(1+i)x}\) 的 \(n\) 阶导数为 \((1+i)^n e^{(1+i)x}\)，而
+\(1+i=\sqrt2e^{i\pi/4}\)，取虚部得
+\[
+(e^x\sin x)^{(n)}
+=\operatorname{Im}\left[2^{n/2}e^x e^{i(x+n\pi/4)}\right]
+=2^{n/2}e^x\sin\left(x+\frac{n\pi}{4}\right).
+\]
+
+\problem{8. \(\arctan x\) 与 \((\arcsin x)^2\) 在 \(0\) 处的 \(n\) 阶导数}
+
+\sol (1) 令 \(y=\arctan x\)。由 \(y'=\frac1{1+x^2}\)，即
+\((1+x^2)y'=1\)。对两边求 \(n\) 阶导数（\(n\ge1\)），由 Leibniz 公式及
+\((x^2)''=2\)，得
+\[
+(1+x^2)y^{(n+1)}+2nx\,y^{(n)}+n(n-1)y^{(n-1)}=0.
+\]
+令 \(x=0\)，记 \(a_m=y^{(m)}(0)\)，则
+\[
+a_{n+1}=-n(n-1)a_{n-1}\qquad(n\ge1).
+\]
+初值 \(a_0=0,a_1=1\)。于是所有偶数阶导数为 \(0\)；对 \(n=2k+1\) 有
+\[
+a_{2k+1}=-(2k)(2k-1)a_{2k-1}
+=(-1)^k\prod_{j=1}^k(2j)(2j-1)
+=(-1)^k(2k)!.
+\]
+即 \(a_{2k+1}=(-1)^k(2k)!\)，\(a_{2k}=0\)。
+
+(2) 令 \(y=(\arcsin x)^2\)，\(u=\arcsin x\)。由
+\(y'=2u/\sqrt{1-x^2}\)，有
+\(y'\sqrt{1-x^2}=2u\)。两边平方也须小心符号，改为求导：
+对 \(y'\sqrt{1-x^2}=2u\) 关于 \(x\) 求导，
+\[
+y''\sqrt{1-x^2}-\frac{x}{\sqrt{1-x^2}}y'
+=\frac2{\sqrt{1-x^2}}.
+\]
+乘以 \(\sqrt{1-x^2}\)，得
+\[
+(1-x^2)y''-xy'=2,\qquad y(0)=0,\ y'(0)=0,\ y''(0)=2.
+\]
+令 \(y=\sum_{m=0}^\infty c_mx^m\)（在 \(0\) 附近可逐项求导的解析性可由该方程归纳得到）。代入并比较 \(x^m\) 的系数：
+\[
+(m+2)(m+1)c_{m+2}-m^2c_m=2\delta_{m0}.
+\]
+由 \(c_0=0\) 及 \(m=0\) 得 \(c_2=1\)；对 \(m\ge1\) 有
+\(c_{m+2}=\frac{m^2}{(m+2)(m+1)}c_m\)。因此奇数项为 \(0\)，且
+\[
+c_{2n}=\prod_{k=1}^{n-1}\frac{(2k)^2}{(2k+2)(2k+1)}\quad(n\ge1).
+\]
+化简并用 \(y^{(2n)}(0)=(2n)!c_{2n}\)，得
+\[
+y^{(2n)}(0)=2^{2n-1}\bigl((n-1)!\bigr)^2\qquad(n\ge1),
+\qquad y^{(2n+1)}(0)=0.
+\]
+（例如 \(y''(0)=2\)，\(y^{(4)}(0)=8\)，与展开 \(y=x^2+\frac{x^4}{3}+O(x^6)\) 一致。）
+
+\problem{9. 部分和的极限}
+
+\sol 设 \(A=f'(0)\)。由 \(f(0)=0\) 及导数定义，\(f(t)=At+o(t)\)（\(t\to0\)）。对
+\(1\le k\le n\)，取 \(t_k=k/n^2\le1/n\to0\)。任给 \(\varepsilon>0\)，当 \(n\) 充分大时
+\[
+\left|f\left(\frac{k}{n^2}\right)-A\frac{k}{n^2}\right|
+\le\varepsilon\frac{k}{n^2}
+\]
+对所有 \(1\le k\le n\) 同时成立（因为最大 \(t_k\to0\)）。求和得
+\[
+\left|s_n-A\frac1{n^2}\sum_{k=1}^n k\right|\le
+\varepsilon\frac1{n^2}\sum_{k=1}^n k.
+\]
+而
+\[
+\frac1{n^2}\sum_{k=1}^n k=\frac{n(n+1)}{2n^2}\longrightarrow\frac12.
+\]
+于是 \(|s_n-A/2|\le\varepsilon/2+o(1)\)，由 \(\varepsilon\) 任意，
+\[
+\lim_{n\to\infty}s_n=\frac{A}{2}=\frac{f'(0)}2.
+\]
+也可用有限增量公式 \(f(t)-f(0)=f'(\theta t)t\) 得相同结论。
+
+\problem{10. 极坐标曲线的导数}
+
+\sol 设 \(r=f(\theta)\) 可微，参数方程为
+\(x=r\cos\theta,\ y=r\sin\theta\)。由链式法则及参数方程求导公式，
+\[
+\frac{\mathrm dy}{\mathrm dx}
+=\frac{\mathrm dy/\mathrm d\theta}{\mathrm dx/\mathrm d\theta}
+=\frac{r'\sin\theta+r\cos\theta}{r'\cos\theta-r\sin\theta}
+=\frac{f'(\theta)\sin\theta+f(\theta)\cos\theta}
+{f'(\theta)\cos\theta-f(\theta)\sin\theta},
+\]
+其中 \(r'=f'(\theta)\)，且需 \(\mathrm dx/\mathrm d\theta\ne0\)。若不取比值形式，结论也可写成
+\(\displaystyle \mathrm dy=\frac{r\sin\theta+r'\cos\theta}{r\cos\theta-r'\sin\theta}\mathrm dx\) 的微分关系。
+
+\problem{11. 圆锥曲线的光学性质}
+
+\sol 由于平移、旋转和位似（一致相似）保持夹角，只需对标准方程验证。圆锥曲线三种非退化类型分别考虑。
+
+\textbf{椭圆.} 设
+\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)，\(c=\sqrt{a^2-b^2}\)，焦点
+\(F_1=(-c,0),F_2=(c,0)\)。令 \(P=(a\cos t,b\sin t)\)，切线方向
+\[
+T=(-a\sin t,b\cos t).
+\]
+两条焦半径长为
+\[
+r_1=|PF_1|=a+c\cos t,\qquad r_2=|PF_2|=a-c\cos t.
+\]
+从 \(P\) 指向两焦点的向量为
+\(v_1=(-c-a\cos t,-b\sin t)\)、\(v_2=(c-a\cos t,-b\sin t)\)。直接内积：
+\[
+T\cdot v_1=c r_1\sin t,\qquad T\cdot v_2=-c r_2\sin t.
+\]
+所以
+\[
+\frac{|T\cdot v_1|}{|T|r_1}
+=\frac{c|\sin t|}{|T|}
+=\frac{|T\cdot v_2|}{|T|r_2}.
+\]
+这说明切线与两条焦半径所成角的余弦绝对值相等，即两夹角相等。当 \(\sin t=0\) 时两夹角均为 \(90^\circ\)，也成立。圆是 \(c=0\) 的特例，性质显然。
+
+\textbf{双曲线.} 设
+\(\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1\)，\(c=\sqrt{a^2+b^2}\)。只证右支
+\(P=(a\cosh t,b\sinh t)\)，左支由对称性得证。切线方向
+\(T=(a\sinh t,b\cosh t)\)。焦点 \(F_{1,2}=(\mp c,0)\)，两焦半径
+\[
+r_1=|PF_1|=c\cosh t+a,\qquad r_2=|PF_2|=c\cosh t-a,
+\]
+相应向量 \(v_1=(-c-a\cosh t,-b\sinh t)\)、\(v_2=(c-a\cosh t,-b\sinh t)\)。计算得
+\[
+T\cdot v_1=-c r_1\sinh t,\qquad T\cdot v_2=-c r_2\sinh t,
+\]
+故 \(|T\cdot v_1|/(|T|r_1)=|T\cdot v_2|/(|T|r_2)=c|\sinh t|/|T|\)，两夹角相等。
+
+\textbf{抛物线.} 设 \(y^2=2px\)（\(p>0\)），焦点 \(F=(p/2,0)\)，对称轴为 \(x\) 轴，准线为 \(x=-p/2\)；题中“另一个焦点在无穷远处”的焦半径就是过 \(P\) 平行于对称轴的射线。令
+\(P=(pt^2/2,pt)\)，切线方向 \(T=(pt,p)\)，且
+\(v=\overrightarrow{PF}=(p(1-t^2)/2,-pt)\)，\(r=|PF|=p(1+t^2)/2\)。于是
+\[
+\frac{|T\cdot v|}{|T|r}=\frac{|t|}{\sqrt{1+t^2}}.
+\]
+而切线 \(T\) 与对称轴（水平方向 \(e_x=(1,0)\)）的夹角满足
+\[
+\frac{|T\cdot e_x|}{|T|}=\frac{|t|}{\sqrt{1+t^2}},
+\]
+两者相等，故抛物线的切线与 \(PF\) 及对称轴方向成等角。三种情形覆盖了所有非退化圆锥曲线，证明完毕。
+
+\problem{12. 曳物线的切线截距性质}
+
+\sol 设 \(x(t)=a(\ln\tan(t/2)+\cos t)\)，\(y(t)=a\sin t\)，其中 \(a\ne0\)，取 \(0<t<\pi\) 且 \(t\ne\pi/2\)。计算
+\[
+\frac{\mathrm dx}{\mathrm dt}
+=a\left(\frac1{\sin t}-\sin t\right)
+=\frac{a\cos^2t}{\sin t},\qquad
+\frac{\mathrm dy}{\mathrm dt}=a\cos t.
+\]
+故切线斜率
+\[
+\frac{\mathrm dy}{\mathrm dx}=\tan t.
+\]
+过 \(P=(x(t),y(t))\) 的切线为
+\(Y-y(t)=\tan t\,(X-x(t))\)。令 \(Y=0\)，则
+\[
+X-x(t)=-\frac{y(t)}{\tan t}=-a\cos t.
+\]
+因此切线与 \(x\) 轴的交点为
+\[
+O=\bigl(x(t)-a\cos t,0\bigr)
+=\left(a\ln\tan\frac t2,0\right).
+\]
+于是
+\[
+\overline{OP}^2
+=\bigl(-a\cos t\bigr)^2+\bigl(-a\sin t\bigr)^2=a^2,
+\]
+即 \(\overline{OP}=|a|\) 为定值。若 \(t=\pi/2\)，切线竖直线 \(X=x(t)\)，它与 \(x\) 轴的交点为 \((x(t),0)\)，仍有 \(\overline{OP}=|y(t)|=|a|\)，结论同样成立。
+
+\section{一元函数微分学}
+
+\problem{1. 由 \(f(0)=0\) 及 \(f'(0)\) 存在求三个极限}
+
+\sol 记 \(A=f'(0)\)。可导必连续，故 \(f(x)\to0\)（\(x\to0^+\)）。
+
+(1) 先取对数。因 \(f(x)\to0\)，有
+\(\ln(1+f(x))=f(x)+o(f(x))\)。于是
+\[
+\ln(1+f(x))^{1/x}
+=\frac{f(x)}x\cdot\frac{\ln(1+f(x))}{f(x)}
+\longrightarrow A\cdot1=A,
+\]
+故原极限为 \(e^A=e^{f'(0)}\)。
+
+(2) 由 \(f(x)=Ax+o(x)\)，
+\[
+f(x)\ln x=Ax\ln x+o(x\ln x)\longrightarrow0
+\]
+（因为 \(x\ln x\to0\)）。故
+\(\displaystyle\lim_{x\to0^+}x^{f(x)}=\lim e^{f(x)\ln x}=e^0=1\)。
+
+(3) 记 \(T_1=x\)，\(T_{k+1}=x^{T_k}\)（共 \(k+1\) 个 \(x\)），并约定题中 \(n\) 个 \(x\) 的幂塔为 \(T_n\)，极限点为 \(x\to0^+\)。证明：
+\[
+T_{2m-1}\sim x\to0,\qquad T_{2m}\to1\qquad(m=1,2,\dots).
+\]
+当 \(m=1\) 时，\(T_1=x\)，\(T_2=x^x=e^{x\ln x}\to1\)。设对某个 \(m\) 结论成立。因
+\[
+T_{2m}-1=e^{T_{2m-1}\ln x}-1\sim T_{2m-1}\ln x\sim x\ln x,
+\]
+所以 \((T_{2m}-1)\ln x\sim x(\ln x)^2\to0\)，从而
+\[
+\frac{T_{2m+1}}x
+=\exp\bigl[(T_{2m}-1)\ln x\bigr]\longrightarrow1,
+\]
+即 \(T_{2m+1}\sim x\to0\)。进而
+\(T_{2m+2}=e^{T_{2m+1}\ln x}\to e^0=1\)。归纳完成。因此
+\[
+\lim_{x\to0^+}T_n=
+\begin{cases}
+0,&n\text{ 为奇数},\\
+1,&n\text{ 为偶数}.
+\end{cases}
+\]
+
+\problem{2. 一个 \(k\) 阶 Taylor 型极限}
+
+\sol 设 \(A=f^{(k)}(0)\ne0\)。
+
+\textbf{当 \(k\ge2\) 时.} 由 \(f\) 在 \(0\) 附近 \(k\) 阶可微，\(f'\) 在 \(0\) 处有 \((k-1)\) 阶 Peano 展开
+\[
+f'(t)=\frac{A}{(k-1)!}t^{k-1}+o(t^{k-1})\qquad(t\to0).
+\]
+对充分大的 \(n\)，在 \(a/n\) 与 \(a/(n+1)\) 之间用 Lagrange 中值定理，存在 \(\xi_n\) 介于二者之间使
+\[
+f\left(\frac an\right)-f\left(\frac a{n+1}\right)
+=f'(\xi_n)\frac{a}{n(n+1)}.
+\]
+注意 \(\xi_n=a/n+o(1/n)\)。于是
+\[
+n^{k+1}\left[f\left(\frac an\right)-f\left(\frac a{n+1}\right)\right]
+=\frac{a\,n^k}{n+1}f'(\xi_n).
+\]
+代入展开式，并用 \(n^{k-1}\xi_n^{k-1}\to a^{k-1}\)、\(n/(n+1)\to1\)，得极限
+\[
+\frac{a^k f^{(k)}(0)}{(k-1)!}.
+\]
+
+\textbf{关于 \(k=1\).} 若只假设 \(f\) 在 \(0\) 附近可导且 \(f'(0)\ne0\)，则上式不一定成立。因为此时只能用中值定理得到 \(n^2[f(a/n)-f(a/(n+1))]=a\frac{n^2}{n(n+1)}f'(\xi_n)\)，而 \(f'\) 未必在 \(0\) 连续，\(f'(\xi_n)\) 未必趋于 \(f'(0)\)。例如
+\[
+f(x)=Ax+x^2\sin\frac1x\quad(x\ne0),\qquad f(0)=0
+\]
+满足 \(f'(0)=A\ne0\)，但当 \(a=1\) 时余项
+\(n^2[r(1/n)-r(1/(n+1))]=\sin n-(\frac n{n+1})^2\sin(n+1)\) 不收敛，故极限不等于 \(A\)。若补充假设 \(f'\) 在 \(0\) 连续（或 \(f\in C^1\)），则上述证明对 \(k=1\) 也适用，结论为 \(a f'(0)\)。下文的“可微”若按课程约定指 \(C^k\)，则无需另加条件。
+
+\problem{3. 二阶可微函数的两个差商极限}
+
+\sol (1) 把极限写成
+\[
+\lim_{h\to0}\frac{f(x+h)-f(x)-hf'(x)}{h^2}.
+\]
+由 \(f\) 在 \(x\) 处二阶可微，带 Peano 余项的 Taylor 公式
+\[
+f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x)+o(h^2)
+\]
+代入即得极限 \(\frac12f''(x)\)。
+
+(2) 同理
+\[
+f(x+h)=f(x)+hf'(x)+\frac{h^2}{2}f''(x)+o(h^2),
+\]
+\[
+f(x-h)=f(x)-hf'(x)+\frac{h^2}{2}f''(x)+o(h^2).
+\]
+相加，一次项相消，二次项相加后除以 \(h^2\)，得
+\[
+\lim_{h\to0}\frac{f(x+h)-2f(x)+f(x-h)}{h^2}=f''(x).
+\]
+
+\problem{4. 一个二阶差商的极限}
+
+\sol 记 \(h=x-x_0\to0\)，\(A=f'(x_0)\ne0\)，\(B=f''(x_0)\)。由二阶 Peano 展开
+\[
+f(x_0+h)-f(x_0)=Ah+\frac B2h^2+o(h^2).
+\]
+因此
+\[
+\frac1{f(x_0+h)-f(x_0)}-\frac1{Ah}
+=\frac{Ah-\left(Ah+\frac B2h^2+o(h^2)\right)}
+{Ah\left(Ah+\frac B2h^2+o(h^2)\right)}
+\]
+\[
+=\frac{-\frac B2h^2+o(h^2)}
+{A^2h^2+o(h^2)}
+\longrightarrow-\frac{B}{2A^2}.
+\]
+故所求极限为
+\[
+-\frac{f''(x_0)}{2[f'(x_0)]^2}.
+\]
+条件“除 \(x_0\) 外 \(f(x)\ne f(x_0)\)”保证在 \(x_0\) 的去心邻域内第一项分母非零；而 \(A\ne0\) 已保证 \(Ah+O(h^2)\) 在充分小去心邻域内也不为零。
+
+\problem{5. 由 \(f+f'\) 的极限推 \(f\) 的极限与 \(f'\) 的极限}
+
+\sol 设 \(\displaystyle\lim_{x\to+\infty}[f(x)+f'(x)]=L\)。固定 \(x_0>a\)，对函数
+\(F(x)=e^xf(x)\)、\(G(x)=e^x\) 在 \([x_0,x]\) 上用 Cauchy 中值定理：存在 \(\xi\in(x_0,x)\) 使
+\[
+\frac{e^xf(x)-e^{x_0}f(x_0)}{e^x-e^{x_0}}
+=\frac{e^\xi[f(\xi)+f'(\xi)]}{e^\xi}
+=f(\xi)+f'(\xi).
+\]
+当 \(x\to+\infty\) 时，右端（因 \(\xi\to+\infty\)）趋于 \(L\)。于是
+\[
+\frac{e^xf(x)-e^{x_0}f(x_0)}{e^x-e^{x_0}}\longrightarrow L.
+\]
+左端分母 \(e^x-e^{x_0}\sim e^x\)，分子除以 \(e^x\) 为
+\(f(x)-e^{x_0-x}f(x_0)\)；故左端与 \(f(x)\) 之差趋于 \(0\)。因此
+\[
+\lim_{x\to+\infty}f(x)=L.
+\]
+再由 \(f+f'\to L\) 及 \(f\to L\)，得
+\[
+\lim_{x\to+\infty}f'(x)
+=\lim_{x\to+\infty}\left[(f(x)+f'(x))-f(x)\right]=L-L=0.
+\]
+
+\problem{6. 两个分段反正切恒等式}
+
+\sol 记 \(\alpha=\arctan x\in(-\pi/2,\pi/2)\)，则
+\(\sin2\alpha=\frac{2x}{1+x^2}\)、\(\tan2\alpha=\frac{2x}{1-x^2}\)（后者要求 \(x\ne\pm1\)）。
+
+(1) 先看
+\(2\arctan x+\arcsin\frac{2x}{1+x^2}=2\alpha+\arcsin(\sin2\alpha)\)。
+
+当 \(|x|<1\) 时 \(|\alpha|<\pi/4\)，故 \(2\alpha\in(-\pi/2,\pi/2)\)，反正弦取主值即得
+\(\arcsin(\sin2\alpha)=2\alpha\)，原式为 \(4\alpha=4\arctan x\)。
+
+当 \(x\ge1\) 时 \(\alpha\in[\pi/4,\pi/2)\)，\(2\alpha\in[\pi/2,\pi)\)，故
+\(\arcsin(\sin2\alpha)=\pi-2\alpha\)，原式为 \(\pi\)。
+
+当 \(x\le-1\) 时 \(\alpha\in(-\pi/2,-\pi/4]\)，\(2\alpha\in(-\pi,-\pi/2]\)，故
+\(\arcsin(\sin2\alpha)=-\pi-2\alpha\)，原式为 \(-\pi\)。恒等式得证。
+
+(2) 当 \(x\ne\pm1\) 时
+\(2\arctan x-\arctan\frac{2x}{1-x^2}=2\alpha-\arctan(\tan2\alpha)\)。
+
+当 \(|x|<1\) 时 \(2\alpha\in(-\pi/2,\pi/2)\)，故 \(\arctan(\tan2\alpha)=2\alpha\)，原式为 \(0\)。
+
+当 \(x>1\) 时 \(\alpha\in(\pi/4,\pi/2)\)，\(2\alpha\in(\pi/2,\pi)\)，取主值需减去 \(\pi\)：
+\(\arctan(\tan2\alpha)=2\alpha-\pi\)，原式为 \(\pi\)。
+
+当 \(x<-1\) 时 \(2\alpha\in(-\pi,-\pi/2)\)，取主值需加上 \(\pi\)：
+\(\arctan(\tan2\alpha)=2\alpha+\pi\)，原式为 \(-\pi\)。在 \(x=\pm1\) 时分式无定义，公式不适用。
+
+\problem{7. 三个不等式（第一小题原题方向有误）}
+
+\sol (1) \textbf{题中“\(<3\)”不成立。} 实际上对 \(0<x<\pi/2\) 有
+\(\displaystyle \frac{2\sin x+\tan x}{x}>3\)。证明如下：令
+\(F(x)=2\sin x+\tan x-3x\)。则 \(F(0)=0\)，且
+\[
+F'(x)=2\cos x+\sec^2x-3
+=\cos x+\cos x+\frac1{\cos^2x}-3>0.
+\]
+最后一个严格不等式是 AM-GM：三个正数
+\(\cos x,\cos x,1/\cos^2x\) 的乘积为 \(1\)，故和不小于 \(3\)；因 \(0<\cos x<1\)，等号不能成立。所以 \(F'>0\)，从而 \(F(x)>F(0)=0\)，即所证反向不等式成立。
+例如由展开可见 \(2\sin x+\tan x=3x+\frac3{20}x^5+O(x^7)>3x\)，也直接否定了原题的“\(<3\)”。
+
+(2) 令 \(t=\ln(1+x)>0\)，则 \(1+x=e^t\)，\(x=e^t-1\)。原不等式等价于
+\[
+e^t t^2<(e^t-1)^2.
+\]
+两边除以 \(e^t>0\)，得
+\[
+t^2<\left(e^{t/2}-e^{-t/2}\right)^2=4\sinh^2\frac t2.
+\]
+因 \(t>0\)，这等价于
+\[
+t<2\sinh\frac t2.
+\]
+令 \(g(t)=2\sinh(t/2)-t\)，则 \(g(0)=0\)，且
+\(g'(t)=\cosh(t/2)-1>0\)（\(t>0\)）。故 \(g(t)>0\)，原不等式对所有 \(x>0\) 成立（题设自然包含 \(0<x<1\)）。
+
+(3) 记 \(S_m(x)=\sum_{k=1}^{m}(-1)^{k-1}x^k/k\)，\(R_m(x)=\ln(1+x)-S_m(x)\)。则 \(R_m(0)=0\)，并且
+\[
+R_m'(x)=\frac1{1+x}-\sum_{j=0}^{m-1}(-x)^j
+=\frac{(-x)^m}{1+x}.
+\]
+（最后一步用恒等式 \(1/(1+x)=\sum_{j=0}^{m-1}(-x)^j+(-x)^m/(1+x)\)。）
+
+当 \(m=2n\) 为偶数时 \(R_{2n}'(x)=x^{2n}/(1+x)>0\)（\(x>0\)），故 \(R_{2n}(x)>R_{2n}(0)=0\)，即
+\(\ln(1+x)>S_{2n}(x)\)。
+
+当 \(m=2n+1\) 为奇数时 \(R_{2n+1}'(x)=-x^{2n+1}/(1+x)<0\)，故 \(R_{2n+1}(x)<0\)，即
+\(\ln(1+x)<S_{2n+1}(x)\)。合起来就是题中双边不等式。
+
+\problem{8. 使 \(\cos x<(\sin x/x)^k\) 恒成立的 \(k\) 的范围}
+
+\sol 对 \(0<x<\pi/2\)，记
+\[
+A(x)=-\ln\cos x,\qquad B(x)=-\ln\frac{\sin x}{x}.
+\]
+两者均为正（\(\sin x<x\)，\(0<\cos x<1\)）。原不等式两边取对数，等价于
+\[
+-A(x)<k\bigl(-B(x)\bigr),
+\qquad\text{即}\qquad A(x)>kB(x).
+\]
+所以必须有 \(k<A(x)/B(x)\) 对所有 \(x\in(0,\pi/2)\) 成立。由
+\[
+-\ln\cos x=-\ln\left(1-\frac{x^2}{2}+O(x^4)\right)
+=\frac{x^2}{2}+O(x^4),
+\]
+\[
+-\ln\frac{\sin x}{x}
+=-\ln\left(1-\frac{x^2}{6}+O(x^4)\right)
+=\frac{x^2}{6}+O(x^4),
+\]
+得
+\[
+\lim_{x\to0^+}\frac{A(x)}{B(x)}=3.
+\]
+若 \(k>3\)，取充分小的 \(x>0\) 就有 \(A(x)/B(x)<k\)，矛盾。因此必要条件是 \(k\le3\)。
+
+下面证 \(k=3\) 可行；当 \(k<3\) 时，由 \(0<\sin x/x<1<\sec x\) 可得
+\((\sin x/x)^k>(\sin x/x)^3>\cos x\)，所以同样可行。
+
+令
+\[
+H(x)=3\ln\frac{\sin x}{x}-\ln\cos x,\qquad 0<x<\frac\pi2.
+\]
+则
+\[
+H'(x)=3\left(\cot x-\frac1x\right)+\tan x
+=\frac{x(\sin^2x+3\cos^2x)-3\sin x\cos x}{x\sin x\cos x}.
+\]
+记分子为
+\(G(x)=x(1+2\cos^2x)-\frac32\sin2x\)，则 \(G(0)=0\)，且
+\[
+G'(x)=4\sin^2x-2x\sin2x
+=4\sin x(\sin x-x\cos x).
+\]
+再令 \(q(x)=\sin x-x\cos x\)，则 \(q(0)=0\)，\(q'(x)=x\sin x>0\)（\(0<x<\pi/2\)），故 \(q(x)>0\)。于是 \(G'(x)>0\)，从而 \(G(x)>G(0)=0\)，即 \(H'(x)>0\)。
+
+又 \(\lim_{x\to0^+}H(x)=3\ln1-\ln1=0\)，所以 \(H(x)>0\)（\(x>0\)），即
+\[
+\left(\frac{\sin x}{x}\right)^3>\cos x.
+\]
+因此 \(k\le3\) 时原不等式对所有 \(0<x<\pi/2\) 成立。所求范围为
+\[
+\boxed{k\le3}.
+\]
+
+\problem{9. 单调递减函数的乘积不等式}
+
+\sol 先证一个辅助不等式：对 \(0<x<1\)，
+\[
+\exp\left(x-\frac1x\right)<x^2.
+\]
+事实上，取对数后等价于 \(2\ln x-x+1/x>0\)。令
+\(h(x)=2\ln x-x+1/x\)，则 \(h(1)=0\)，且
+\[
+h''(x)=-\frac2{x^2}+\frac2{x^3}
+=\frac{2(1-x)}{x^3}>0,\qquad
+h'(x)=\frac2x-1-\frac1{x^2}=-\frac{(x-1)^2}{x^2}<0.
+\]
+因 \(h\) 在 \((0,1)\) 上严格递减且 \(h(1)=0\)，故 \(h(x)>0\)，即辅助不等式成立。等价地，
+\[
+e^{1/x-x}>\frac1{x^2}.
+\]
+
+由 \(f\) 单调递减且可微，\(f'\le0\)。考察
+\(g(x)=e^xf(x)\)：
+\[
+g'(x)=e^x(f(x)+f'(x)).
+\]
+若 \(f(x)\ge0\)，则由 \(f<|f'|=-f'\) 得 \(f+f'<0\)；若 \(f(x)<0\)，则 \(f'<0\) 且 \(f+f'<0\) 仍成立。所以处处 \(g'(x)<0\)，\(g\) 严格递减。
+
+对 \(0<x<1\)，有 \(x<1/x\)，故
+\[
+e^xf(x)=g(x)>g(1/x)=e^{1/x}f(1/x),
+\]
+即
+\[
+xf(x)>x e^{1/x-x}f(1/x).
+\]
+若 \(f(1/x)>0\)，则利用 \(e^{1/x-x}>1/x^2\)，
+\[
+xe^{1/x-x}f(1/x)>\frac1x f(1/x),
+\]
+从而 \(xf(x)>\frac1x f(1/x)\)。
+
+若 \(f(1/x)<0\)，由 \(f(x)\ge f(1/x)\) 以及 \(x<1/x\) 得
+\[
+xf(x)\ge x f(1/x)>\frac1x f(1/x).
+\]
+若 \(f(1/x)=0\)，则由 \(g(x)>g(1/x)=0\) 得 \(f(x)>0\)，于是
+\(xf(x)>0=\frac1x f(1/x)\)。三种情况均得所证严格不等式。
+
+\problem{10. \(e^x\) 的余项函数的极小值与拐点}
+
+\sol 记 \(f(x)=e^x-\sum_{k=0}^{n}x^k/k!\)，\(n\ge1\)。则
+\(f(0)=0\)，且 \(f^{(n+1)}(x)=e^x\)。由带 Lagrange 余项的 Taylor 公式，对每个 \(x\ne0\) 存在介于 \(0,x\) 之间的 \(\xi\) 使
+\[
+f(x)=\frac{e^\xi}{(n+1)!}x^{n+1}.
+\]
+(1) 当 \(n\) 为奇数时 \(n+1\) 为偶数，\(x^{n+1}>0\)（\(x\ne0\)），又 \(e^\xi>0\)，故
+\(f(x)>0=f(0)\) 对一切 \(x\ne0\) 成立。所以 \(x=0\) 是 \(f\) 的严格全局最小值点。
+
+(2) 设 \(n\) 为偶数（则 \(n\ge2\)）。首先
+\[
+f'(x)=e^x-\sum_{k=0}^{n-1}\frac{x^k}{k!},\qquad f'(0)=0,
+\]
+故 \(x=0\) 是驻点。再看二阶导数：
+\[
+f''(x)=e^x-\sum_{k=0}^{n-2}\frac{x^k}{k!}.
+\]
+对 \(e^x\) 作到 \(n-1\) 阶的 Taylor 展开（余项为 Lagrange 型）：
+\[
+f''(x)=\frac{e^\eta}{(n-1)!}x^{n-1}
+\]
+其中 \(\eta\) 介于 \(0,x\) 之间。因 \(n\) 为偶数，\(n-1\) 为奇数，故
+\[
+\operatorname{sgn} f''(x)=\operatorname{sgn}x\qquad(x\ne0),
+\]
+且 \(f''(0)=0\)。于是 \(f''\) 在 \(0\) 左负右正，凹凸性在 \(0\) 改变，故 \(x=0\) 是拐点。又 \(f''(x)\ne0\) 对一切 \(x\ne0\)，故它是唯一的拐点。
+
+\problem{11. \(f(x)=\left(1+\frac1x\right)^x(1+x)^{1/x}\) 的最值、拐点与 Newton 近似}
+
+\sol 令
+\[
+h(x)=\ln f(x)=x\ln\left(1+\frac1x\right)+\frac{\ln(1+x)}x,\qquad x>0.
+\]
+显然 \(h(1/x)=h(x)\)。直接求导得
+\[
+h'(x)=\ln\left(1+\frac1x\right)-\frac{\ln(1+x)}{x^2}
++\frac{1-x}{x(x+1)}.
+\]
+再求导（并不难直接化简）：
+\[
+h''(x)=\frac{2\bigl[(x+1)^2\ln(1+x)-2x^2-x\bigr]}{x^3(x+1)^2}.
+\]
+
+\textbf{(1) 最大值与无最小值.} 记
+\[
+F(x)=(x+1)^2\ln(1+x)-2x^2-x.
+\]
+则 \(h''(x)\) 与 \(F(x)\) 同号（分母为正）。计算
+\[
+F'(x)=2(x+1)\ln(1+x)-3x,\qquad
+F''(x)=2\ln(1+x)-1.
+\]
+当 \(x\ge1\) 时 \(F''(x)\ge2\ln2-1>0\)，故 \(F'\) 在 \([1,\infty)\) 上严格递增。又
+\(F'(1)=4\ln2-3<0\)，且 \(x\to+\infty\) 时 \(F'(x)\to+\infty\)，所以存在唯一的 \(a>1\)，使 \(F'\) 在 \((1,a)\) 为负、在 \((a,\infty)\) 为正。又
+\[
+F(1)=4\ln2-3<0,\qquad
+F(2.3)=10.89\ln3.3-12.88>0
+\]
+（\(\ln3.3=1.1939\ldots\)），故 \(F\) 先减后增且恰有一个零点 \(b\in(1,2.3)\)。于是：
+\[
+h''(x)<0\quad(1<x<b),\qquad h''(x)>0\quad(x>b).
+\]
+又 \(h'(1)=0\) 且 \(\lim_{x\to+\infty}h'(x)=0\)。在 \((1,b)\) 上 \(h'\) 因 \(h''<0\) 而从 \(0\) 严格递减，故 \(h'<0\)；在 \((b,\infty)\) 上 \(h'\) 严格递增而极限为 \(0\)，故仍有 \(h'<0\)。因此
+\[
+h'(x)<0\qquad(x>1).
+\]
+由对称性 \(h(1/x)=h(x)\) 求导得 \(h'(1/x)=-x^2h'(x)\)，所以对 \(0<x<1\) 有
+\(h'(x)>0\)。故 \(h\) 在 \((0,1)\) 严格递增、在 \((1,\infty)\) 严格递减，在 \(x=1\) 取得唯一最大值：
+\[
+h(1)=2\ln2=\ln4,\qquad f_{\max}=f(1)=4.
+\]
+另一方面 \(x\to+\infty\) 时
+\[
+x\ln\left(1+\frac1x\right)\to1,\qquad
+\frac{\ln(1+x)}x\to0,
+\]
+故 \(h(x)\to1\)，从而 \(f(x)\to e\)。由对称性 \(x\to0^+\) 时也有 \(f(x)\to e\)。由于 \(h\) 在两侧都严格单调趋向极限 \(1\)，实际上对一切 \(x>0\) 有 \(h(x)>1\)，即 \(f(x)>e\)。所以 \(e\) 是下确界但取不到，\(f\) 没有最小值；值域为 \((e,4]\)。
+
+\textbf{(2) 拐点.} 由 \(f'=fh'\)、\(f''=f\bigl(h''+(h')^2\bigr)\)，记
+\[
+Q(x)=h''(x)+[h'(x)]^2.
+\]
+则 \(f''=fQ\)，且 \(f>0\)，所以拐点由 \(Q\) 的变号零点给出。在 \(x=1\)，
+\[
+Q(1)=h''(1)=\frac{2(4\ln2-3)}4
+=2\ln2-\frac32<0
+\]
+（\(\ln2<3/4\)）。另一方面由上面 \(F(2.3)>0\) 得 \(h''(2.3)>0\)，故
+\(Q(2.3)=h''(2.3)+[h'(2.3)]^2>0\)。函数 \(Q\) 在 \([1,2.3]\) 上连续，由介值定理存在
+\(\tilde x\in(1,2.3)\subset(1,1+\sqrt2)\) 使 \(Q(\tilde x)=0\)。在 \(1\) 与 \(2.3\) 之间 \(Q\) 由负变正，故可取到符号发生改变的零点，\(f''\) 在该点两侧异号，因此 \(\tilde x\) 是拐点。
+
+顺带说明题中提示：若 \(x-1/x\ge2\)（\(x>0\)），则 \(x\ge1+\sqrt2>2.3>b\)，从而 \(h''(x)>0\)，自然 \(Q(x)>0\)，即 \(f''(x)>0\)。这比证明拐点存在所需的估计更强。
+
+\textbf{(3) Newton 迭代.} 取初值 \(x_0=2\)，对 \(Q(x)=0\) 作 Newton 迭代：
+\[
+x_{k+1}=x_k-\frac{Q(x_k)}{Q'(x_k)},\qquad
+Q'(x)=2h'(x)h''(x)+h'''(x).
+\]
+其中
+\[
+h'''(x)=\frac{2\bigl[7x^3+8x^2+3x-3(x+1)^3\ln(1+x)\bigr]}
+{x^4(x+1)^3}.
+\]
+按上述 \(h',h'',h'''\) 编程计算，得到
+\[
+\begin{array}{c|ccccc}
+k&0&1&2&3&4\\ \hline
+x_k&2.000000000&2.078496746&2.087077749&2.087169362&2.087169372
+\end{array}
+\]
+故
+\[
+\tilde x=2.0871693718\ldots,\qquad
+f(\tilde x)=3.8849165233\ldots .
+\]
+所用 Python 程序（标准双精度）如下：
+\begin{verbatim}
+import math
+def h1(x):
+    return math.log(1+1/x)-math.log(1+x)/x**2+(1-x)/(x*(x+1))
+def h2(x):
+    return 2*((x+1)**2*math.log(1+x)-2*x*x-x)/(x**3*(x+1)**2)
+def h3(x):
+    return 2*(7*x**3+8*x*x+3*x-3*(x+1)**3*math.log(1+x))/(x**4*(x+1)**3)
+def Q(x):  return h1(x)**2+h2(x)
+def Qp(x): return 2*h1(x)*h2(x)+h3(x)
+x=2.0
+for k in range(6):
+    x=x-Q(x)/Qp(x)
+    print(k+1, "%.15f"%x)
+\end{verbatim}
+（由对称性，另一个拐点为 \(1/\tilde x\approx0.479118\)；题目要求的区间内拐点即上式的 \(\tilde x\)。）
+
+\section{不定积分}
+
+\problem{1. 两个含指数函数的不定积分}
+
+\sol (1) 设 \(a\ne0\)，令 \(u=1+ax\)，则 \(x=(u-1)/a\)，\(\mathrm dx=\mathrm du/a\)。于是
+\[
+\int\frac{xe^{ax}}{(1+ax)^2}\mathrm dx
+=\frac{e^{-1}}{a^2}\int\frac{(u-1)e^u}{u^2}\mathrm du.
+\]
+注意
+\[
+\left(\frac{e^u}{u}\right)'
+=\frac{e^u}{u}-\frac{e^u}{u^2}
+=\frac{(u-1)e^u}{u^2},
+\]
+故
+\[
+\int\frac{xe^{ax}}{(1+ax)^2}\mathrm dx
+=\frac{e^{-1}}{a^2}\frac{e^u}{u}+C
+=\frac{e^{ax}}{a^2(1+ax)}+C.
+\]
+
+(2) 在 \((-1,1)\) 上，令
+\[
+w=\sqrt{\frac{1+x}{1-x}}=\frac{\sqrt{1-x^2}}{1-x}
+=\frac{1+x}{\sqrt{1-x^2}}>0.
+\]
+则
+\[
+w'=\frac w{1-x^2}
+=\frac{1}{(1-x)\sqrt{1-x^2}}.
+\]
+又有
+\[
+\frac{2-x^2}{(1-x)\sqrt{1-x^2}}
+=\frac{(1-x^2)+1}{(1-x)\sqrt{1-x^2}}
+=w+\frac1{(1-x)\sqrt{1-x^2}}
+=w+w'.
+\]
+所以
+\[
+\int\frac{(2-x^2)e^x}{(1-x)\sqrt{1-x^2}}\mathrm dx
+=\int e^x(w+w')\mathrm dx
+=\int(e^xw)'\mathrm dx
+=e^x\sqrt{\frac{1+x}{1-x}}+C.
+\]
+
+\problem{2. 三个有理分式积分}
+
+\sol 分解
+\[
+x^4+x^2+1=(x^2+x+1)(x^2-x+1).
+\]
+记 \(Q_\pm=x^2\pm x+1\)。
+
+(1) 设
+\[
+\frac{x^2+1}{x^4+x^2+1}
+=\frac{Ax+B}{Q_+}+\frac{-Ax+B}{Q_-}.
+\]
+通分后分子为
+\[
+(Ax+B)Q_-+(-Ax+B)Q_+
+=2(B-A)x^2+2B.
+\]
+与 \(x^2+1\) 比较系数，得 \(2B=1\)、\(2(B-A)=1\)，即 \(B=1/2,A=0\)。故
+\[
+\frac{x^2+1}{x^4+x^2+1}
+=\frac1{2Q_+}+\frac1{2Q_-}.
+\]
+配方 \(Q_\pm=(x\pm\frac12)^2+\frac34\)，用
+\(\int\frac{\mathrm dt}{t^2+a^2}=\frac1a\arctan\frac ta\)，得
+\[
+\int\frac{x^2+1}{x^4+x^2+1}\mathrm dx
+=\frac1{\sqrt3}\left[
+\arctan\frac{2x+1}{\sqrt3}
++\arctan\frac{2x-1}{\sqrt3}\right]+C.
+\]
+
+(2) 同样设
+\[
+\frac{x^2-1}{x^4+x^2+1}
+=\frac{Ax+B}{Q_+}+\frac{-Ax+B}{Q_-}.
+\]
+比较 \(2(B-A)x^2+2B=x^2-1\)，得 \(B=-1/2\)，\(B-A=1/2\)，故 \(A=-1\)。所以
+\[
+\frac{x^2-1}{x^4+x^2+1}
+=\frac{-x-\frac12}{Q_+}+\frac{x-\frac12}{Q_-}
+=-\frac12\frac{Q_+'}{Q_+}+\frac12\frac{Q_-'}{Q_-}.
+\]
+积分得
+\[
+\int\frac{x^2-1}{x^4+x^2+1}\mathrm dx
+=-\frac12\ln Q_++\frac12\ln Q_-+C
+=\frac12\ln\frac{x^2-x+1}{x^2+x+1}+C.
+\]
+
+(3) 因为
+\[
+ax^2+b=\frac{a+b}{2}(x^2+1)+\frac{a-b}{2}(x^2-1),
+\]
+故
+\[
+\int\frac{ax^2+b}{x^4+x^2+1}\mathrm dx
+=\frac{a+b}{2}I_1(x)+\frac{a-b}{2}I_2(x)+C,
+\]
+其中
+\[
+I_1(x)=\frac1{\sqrt3}\left[
+\arctan\frac{2x+1}{\sqrt3}
++\arctan\frac{2x-1}{\sqrt3}\right],
+\]
+\[
+I_2(x)=\frac12\ln\frac{x^2-x+1}{x^2+x+1}.
+\]
+
+\problem{3. 两个三角有理分式积分}
+
+\sol (1) 令 \(s=\sin x+\cos x\)，则
+\[
+s^2=1+2\sin x\cos x,\qquad
+\sin x\cos x=\frac{s^2-1}{2}.
+\]
+于是
+\[
+\frac{\sin x\cos x}{\sin x+\cos x}
+=\frac12\left(s-\frac1s\right).
+\]
+而 \(\int s\,\mathrm dx=\int(\sin x+\cos x)\mathrm dx=-\cos x+\sin x\)，且
+\[
+\int\frac{\mathrm dx}{\sin x+\cos x}
+=\frac1{\sqrt2}\int\frac{\mathrm dx}{\sin(x+\pi/4)}
+=\frac1{\sqrt2}\ln\left|\tan\left(\frac x2+\frac\pi8\right)\right|+C.
+\]
+因此
+\[
+\int\frac{\sin x\cos x}{\sin x+\cos x}\mathrm dx
+=\frac12(\sin x-\cos x)
+-\frac1{2\sqrt2}\ln\left|\tan\left(\frac x2+\frac\pi8\right)\right|+C.
+\]
+上述公式在 \(\sin x+\cos x\ne0\) 的区间上成立；积分常数可逐区间不同。
+
+(2) 令 \(t=\tan x\)，在 \(\cos x\ne0\) 的区间上，
+\(\sin x=t/\sqrt{1+t^2}\)、\(\cos x=1/\sqrt{1+t^2}\)（同号约定下平方根会消去）、
+\(\mathrm dx=\mathrm dt/(1+t^2)\)。于是
+\[
+\frac{\sin x}{\sin^3x+\cos^3x}\mathrm dx
+=\frac{t}{t^3+1}\mathrm dt.
+\]
+部分分式：
+\[
+\frac{t}{(t+1)(t^2-t+1)}
+=-\frac1{3(t+1)}+\frac{t+1}{3(t^2-t+1)}.
+\]
+而
+\[
+\frac{t+1}{t^2-t+1}
+=\frac12\frac{2t-1}{t^2-t+1}
++\frac32\frac1{(t-\frac12)^2+\frac34}.
+\]
+因此
+\[
+\int\frac{t}{t^3+1}\mathrm dt
+=-\frac13\ln|t+1|+\frac16\ln(t^2-t+1)
++\frac1{\sqrt3}\arctan\frac{2t-1}{\sqrt3}+C.
+\]
+回代 \(t=\tan x\)，即得所求积分：
+\[
+\begin{aligned}
+\int\frac{\sin x}{\sin^3x+\cos^3x}\mathrm dx
+={}&-\frac13\ln|1+\tan x|+\frac16\ln(\tan^2x-\tan x+1)\\
+&+\frac1{\sqrt3}\arctan\frac{2\tan x-1}{\sqrt3}+C.
+\end{aligned}
+\]
+（在 \(\cos x=0\) 的个别点，右端取相应极限可延拓。）
+
+\problem{4. 两个分部积分型积分}
+
+\sol (1) 记 \(D=x\sin x+\cos x\)。直接求导：
+\[
+D'=x\cos x.
+\]
+再计算
+\[
+\left(\frac{\cos x}{D}\right)'
+=\frac{-\sin x\,D-\cos x\,D'}{D^2}
+=\frac{-x\sin^2x-\sin x\cos x-x\cos^2x}{D^2}
+=-\frac{x+\sin x\cos x}{D^2}.
+\]
+因此
+\[
+\int\frac{x+\sin x\cos x}{(x\sin x+\cos x)^2}\mathrm dx
+=-\frac{\cos x}{x\sin x+\cos x}+C.
+\]
+
+(2) 注意
+\[
+\left(\frac{1+\sin x}{\cos x}\right)'
+=\left(\tan x+\sec x\right)'
+=\sec^2x+\sec x\tan x
+=\frac1{1-\sin x}.
+\]
+令 \(v=\tan x+\sec x=\dfrac{1+\sin x}{\cos x}\)，则 \(\mathrm dv=\mathrm dx/(1-\sin x)\)。分部积分：
+\[
+\int\frac{x+\cos x}{1-\sin x}\mathrm dx
+=\int x\,\mathrm dv+\int\frac{\cos x}{1-\sin x}\mathrm dx.
+\]
+而
+\(\int\cos x/(1-\sin x)\mathrm dx=-\ln|1-\sin x|\)，且
+\(\int(\tan x+\sec x)\mathrm dx=-\ln|\cos x|+\ln|\sec x+\tan x|\)。所以
+\[
+\int\frac{x+\cos x}{1-\sin x}\mathrm dx
+=xv-\int(\tan x+\sec x)\mathrm dx-\ln|1-\sin x|.
+\]
+后两项为
+\(\ln|\cos x|-\ln|\sec x+\tan x|-\ln|1-\sin x|\)，注意
+\[
+\frac{\cos x}{1-\sin x}=\frac{1+\sin x}{\cos x}=\sec x+\tan x,
+\]
+故后两项恰好抵消。于是
+\[
+\int\frac{x+\cos x}{1-\sin x}\mathrm dx
+=x(\sec x+\tan x)+C
+=\frac{x(1+\sin x)}{\cos x}+C.
+\]
+
+\problem{5. 两个用 \(u_\pm\) 代换的积分}
+
+\sol (1) 令
+\[
+u_-=\frac{x-\sin x}{2},\qquad u_+=\frac{x+\sin x}{2}.
+\]
+则 \(x=u_++u_-\)，\(\sin x=u_+-u_-\)（这里把 \(u_\pm\) 看成 \(x\) 的函数），且
+\[
+2\sin x\sin(\sin x)
+=\cos(x-\sin x)-\cos(x+\sin x)
+=\cos2u_--\cos2u_+.
+\]
+所以分母
+\[
+D=1+\sin x\sin(\sin x)
+=1+\frac{\cos2u_--\cos2u_+}{2}
+=\cos^2u_-+\sin^2u_+.
+\]
+另一方面
+\[
+u_-'=\frac{1-\cos x}{2},\qquad u_+'=\frac{1+\cos x}{2}.
+\]
+取 \(y=\sin u_+\)，\(z=\cos u_-\)，则 \(D=y^2+z^2\)。于是
+\[
+y'=\cos u_+\,u_+'=\cos u_+\frac{1+\cos x}{2},\qquad
+z'=-\sin u_-\,u_-'=-\sin u_-\frac{1-\cos x}{2}.
+\]
+因此
+\[
+\left(\arctan\frac yz\right)'
+=\frac{zy'-yz'}{z^2+y^2}.
+\]
+用积化和差公式计算分子：
+\[
+zy'-yz'
+=\frac12\Bigl[
+\cos u_-\cos u_+(1+\cos x)
++\sin u_+\sin u_-(1-\cos x)\Bigr].
+\]
+令 \(A=u_-,B=u_+\)，则 \(A+B=x,\ B-A=\sin x\)。又
+\(\cos A\cos B=\frac{\cos x+\cos(\sin x)}2\)、
+\(\sin A\sin B=\frac{\cos(\sin x)-\cos x}2\)。代入得
+\[
+zy'-yz'
+=\frac12\left[\cos(\sin x)+\cos x\cos x\right]
+=\frac{\cos^2x+\cos(\sin x)}2.
+\]
+故
+\[
+\frac{\cos^2x+\cos(\sin x)}{D}
+=2\left(\arctan\frac{\sin u_+}{\cos u_-}\right)'.
+\]
+积分得
+\[
+\boxed{\;\int\frac{\cos^2x+\cos(\sin x)}
+{\sin x\sin(\sin x)+1}\mathrm dx
+=2\arctan\frac{\sin\frac{x+\sin x}{2}}
+{\cos\frac{x-\sin x}{2}}+C.\;}
+\]
+公式在分母不为零且 \(\cos\frac{x-\sin x}{2}\ne0\) 的区间上成立，分界点处取相应连续分支。
+
+(2) 令 \(p=\cos\frac x2+\sin\frac x2\)，\(q=\cos\frac x2-\sin\frac x2\)。则
+\[
+p'=\frac q2,\qquad q'=-\frac p2,\qquad p^2=1+\sin x,\ q^2=1-\sin x,
+\]
+\[
+pq=\cos x,\qquad p^2+q^2=2,\qquad p^2-q^2=2\sin x.
+\]
+记 \(c=\cos x\)。由 \(p^2=1+\sin x,\ q^2=1-\sin x,\ pq=c\)，有
+\[
+\sin x=\frac{p^2-q^2}{2}.
+\]
+先算分母。配方并验证：
+\[
+R(x):=\cos\frac x2\,e^{c/2}-\sin\frac x2\,e^{-c/2}
+=\frac12\Bigl[(p+q)e^{c/2}-(p-q)e^{-c/2}\Bigr]
+\]
+\[
+=\frac12\Bigl[p(e^{c/2}-e^{-c/2})
++q(e^{c/2}+e^{-c/2})\Bigr]
+=p\sinh\frac c2+q\cosh\frac c2 .
+\]
+于是
+\[
+R^2
+=p^2\sinh^2\frac c2+q^2\cosh^2\frac c2
++2pq\sinh\frac c2\cosh\frac c2
+\]
+\[
+=(1+\sin x)\frac{\cosh c-1}{2}
++(1-\sin x)\frac{\cosh c+1}{2}
++\cos x\sinh c
+=\cosh c-\sin x+\cos x\sinh c.
+\]
+这正是原分母。再令
+\[
+A=p\cosh\frac c2-q\sinh\frac c2
+=\frac12\Bigl[(p-q)e^{c/2}+(p+q)e^{-c/2}\Bigr]
+=\sin\frac x2e^{c/2}+\cos\frac x2e^{-c/2}.
+\]
+直接求导（用 \(p'=q/2,q'=-p/2,c'=-\sin x\)），可得
+\[
+A'R-AR'=\cosh c+\sin x.
+\]
+于是
+\[
+\left(\frac AR\right)'=\frac{A'R-AR'}{R^2}
+=\frac{\cosh(\cos x)+\sin x}
+{\cos x\sinh(\cos x)+\cosh(\cos x)-\sin x}.
+\]
+故
+\[
+\boxed{\;\int\frac{\cosh(\cos x)+\sin x}
+{\cos x\sinh(\cos x)+\cosh(\cos x)-\sin x}\mathrm dx
+=\frac{A(x)}{R(x)}+C,\;}
+\]
+其中
+\[
+A(x)=\sin\frac x2\,e^{\frac{\cos x}{2}}
++\cos\frac x2\,e^{-\frac{\cos x}{2}},\qquad
+R(x)=\cos\frac x2\,e^{\frac{\cos x}{2}}
+-\sin\frac x2\,e^{-\frac{\cos x}{2}}.
+\]
+
+\problem{6. 两个根式积分}
+
+\sol (1) 设 \(a\ne0\)，令 \(x=a\sinh t\)，则
+\(\sqrt{x^2+a^2}=|a|\cosh t\)。为书写方便取 \(a>0\)（一般非零 \(a\) 的公式只含 \(a^2,a^4\)，结果相同），于是
+\[
+\sqrt{x^2+a^2}=a\cosh t,\qquad \mathrm dx=a\cosh t\,\mathrm dt.
+\]
+原积分化为
+\[
+a^4\int\sinh^2t\cosh^2t\,\mathrm dt
+=\frac{a^4}{4}\int\sinh^2(2t)\,\mathrm dt
+=\frac{a^4}{32}\sinh4t-\frac{a^4}{8}t+C.
+\]
+用 \(\sinh4t=4\sinh t\cosh t(\cosh^2t+\sinh^2t)\)、\(\sinh t=x/a\)、\(\cosh t=\sqrt{x^2+a^2}/a\)、\(t=\arsinh(x/a)\) 回代，得
+\[
+\int x^2\sqrt{x^2+a^2}\,\mathrm dx
+=\frac{x\sqrt{x^2+a^2}}{8}(2x^2+a^2)
+-\frac{a^4}{8}\ln\left(x+\sqrt{x^2+a^2}\right)+C.
+\]
+（\(\arsinh(x/a)=\ln(x+\sqrt{x^2+a^2})-\ln a\)，常数差并入 \(C\)。）
+
+(2) 设 \(a>0,b\ne0\)，令 \(u=\sqrt{bx+a^2}\)。则
+\(x=(u^2-a^2)/b\)，\(\mathrm dx=2u\,\mathrm du/b\)，且
+\[
+\int\frac{\mathrm dx}{x^2\sqrt{bx+a^2}}
+=2b\int\frac{\mathrm du}{(u^2-a^2)^2}.
+\]
+而
+\[
+\int\frac{\mathrm du}{(u^2-a^2)^2}
+=-\frac{u}{2a^2(u^2-a^2)}
++\frac1{4a^3}\ln\left|\frac{u+a}{u-a}\right|+C.
+\]
+回代 \(u=\sqrt{bx+a^2}\) 及 \(u^2-a^2=bx\)，得
+\[
+\int\frac{\mathrm dx}{x^2\sqrt{bx+a^2}}
+=-\frac{\sqrt{bx+a^2}}{a^2x}
++\frac{b}{2a^3}
+\ln\left|\frac{\sqrt{bx+a^2}+a}{\sqrt{bx+a^2}-a}\right|+C.
+\]
+当 \(b=0\) 时原积分为
+\(-\frac1{a^2}\frac{\sqrt{a^2}}x+C=-\frac1{a|x|}+C\)，也可由上式令 \(b\to0\) 取极限得到（相差局部常数）。当 \(a=0\) 时原积分为
+\(\int x^{-2}(bx)^{-1/2}\mathrm dx\)，在相应半区间上等于
+\(-\frac{2}{3\sqrt b}x^{-3/2}+C\)（\(b>0,x>0\) 时）。
+
+\problem{7. 三个复合根式积分}
+
+\sol (1) 令 \(t=\sqrt x\)（\(x\ge0\)），则 \(x=t^2\)，\(\mathrm dx=2t\,\mathrm dt\)。于是
+\[
+\int\sqrt{x+\sqrt x}\,\mathrm dx
+=2\int t\sqrt{t^2+t}\,\mathrm dt.
+\]
+配方 \(t^2+t=(t+\frac12)^2-\frac14\)，并拆成
+\[
+2t=2\left(t+\frac12\right)-1.
+\]
+利用
+\(\int v\sqrt{v^2-\frac14}\mathrm dv=\frac13(v^2-\frac14)^{3/2}\) 和
+\[
+\int\sqrt{v^2-a^2}\,\mathrm dv
+=\frac12\left[v\sqrt{v^2-a^2}-a^2\ln|v+\sqrt{v^2-a^2}|\right]\quad(a>0),
+\]
+取 \(v=t+\frac12\)、\(a=\frac12\)，得
+\[
+2\int t\sqrt{t^2+t}\,\mathrm dt
+=\frac23\left(t^2+t\right)^{3/2}
+-\frac12\left(t+\frac12\right)\sqrt{t^2+t}
++\frac18\ln\left(t+\frac12+\sqrt{t^2+t}\right)+C.
+\]
+回代 \(t=\sqrt x\)：
+\[
+\boxed{\;
+\int\sqrt{x+\sqrt x}\,\mathrm dx
+=\left(\frac23x+\frac16\sqrt x-\frac14\right)\sqrt{x+\sqrt x}
++\frac18\ln\left(\sqrt x+\frac12+\sqrt{x+\sqrt x}\right)+C.\;}
+\]
+
+(2) 令 \(u=x+\sqrt{1+x^2}>0\)。则
+\(x=(u-u^{-1})/2\)、\(\sqrt{1+x^2}=(u+u^{-1})/2\)，
+\[
+\mathrm dx=\frac12(1+u^{-2})\,\mathrm du
+=\frac{u^2+1}{2u^2}\,\mathrm du.
+\]
+于是
+\[
+\int\frac{\sqrt{1+x^2}}{1+x}\,\mathrm dx
+=\int\frac{(u+u^{-1})/2}{1+(u-u^{-1})/2}\cdot
+\frac{u^2+1}{2u^2}\,\mathrm du.
+\]
+化简分母 \(2u+u^2-1\)，得
+\[
+=\int\frac{(u^2+1)^2}{2u^2(u^2+2u-1)}\,\mathrm du.
+\]
+部分分式为
+\[
+\frac{(u^2+1)^2}{2u^2(u^2+2u-1)}
+=\frac12-\frac1u-\frac1{2u^2}
++\frac4{u^2+2u-1}.
+\]
+积分并用
+\(\int\frac{\mathrm du}{(u+1)^2-2}
+=\frac1{2\sqrt2}\ln\left|\frac{u+1-\sqrt2}{u+1+\sqrt2}\right|\)，得
+\[
+\int\frac{\sqrt{1+x^2}}{1+x}\,\mathrm dx
+=\frac u2+\frac1{2u}-\ln u
++\sqrt2\ln\left|\frac{u+1-\sqrt2}{u+1+\sqrt2}\right|+C.
+\]
+由 \(u+u^{-1}=2\sqrt{1+x^2}\)，也可写成
+\[
+\boxed{\;
+\int\frac{\sqrt{1+x^2}}{1+x}\,\mathrm dx
+=\sqrt{1+x^2}-\ln\left(x+\sqrt{1+x^2}\right)
++\sqrt2\ln\left|
+\frac{x+\sqrt{1+x^2}+1-\sqrt2}
+{x+\sqrt{1+x^2}+1+\sqrt2}\right|+C.\;}
+\]
+
+(3) 令
+\[
+R=\sqrt{1+\sqrt{1+x^4}},\qquad y=\frac{x}{R}.
+\]
+则 \(R^2=1+\sqrt{1+x^4}\)。由
+\(x^4=(R^2-1)^2-1=R^2(R^2-2)\)，两边除以 \(R^4\)，得
+\[
+y^4=\frac{x^4}{R^4}=1-\frac2{R^2},\qquad
+R^2=\frac2{1-y^4}.
+\]
+又 \(x=yR\)，且
+\[
+R'=R\frac{2y^3}{1-y^4},
+\]
+所以
+\[
+\frac{\mathrm dx}{\mathrm dy}=R+yR'
+=R\left(1+\frac{2y^4}{1-y^4}\right)
+=R\frac{1+y^4}{1-y^4}.
+\]
+同时 \(\sqrt{1+x^4}=R^2-1=\frac{1+y^4}{1-y^4}\)，于是
+\[
+\frac{R}{1+x^4}\mathrm dx
+=\frac{R}{(R^2-1)^2}\cdot
+R\frac{1+y^4}{1-y^4}\,\mathrm dy
+=\frac{R^2}{(R^2-1)^2}\frac{1+y^4}{1-y^4}\,\mathrm dy.
+\]
+由 \(R^2-1=(1+y^4)/(1-y^4)\)、\(R^2=2/(1-y^4)\)，上式化为
+\[
+\frac{2}{1+y^4}\,\mathrm dy.
+\]
+因此
+\[
+\int\frac{\sqrt{1+\sqrt{1+x^4}}}{1+x^4}\mathrm dx
+=2\int\frac{\mathrm dy}{1+y^4}.
+\]
+而标准分解给出
+\[
+\int\frac{\mathrm dy}{1+y^4}
+=\frac{\sqrt2}{8}\ln\frac{y^2+\sqrt2 y+1}
+{y^2-\sqrt2 y+1}
++\frac{\sqrt2}{4}\left[
+\arctan(\sqrt2 y-1)+\arctan(\sqrt2 y+1)\right]+C.
+\]
+故
+\[
+\begin{aligned}
+\int\frac{\sqrt{1+\sqrt{1+x^4}}}{1+x^4}\mathrm dx
+={}&\frac{\sqrt2}{4}\ln\frac{y^2+\sqrt2 y+1}
+{y^2-\sqrt2 y+1}\\
+&+\frac{\sqrt2}{2}\left[
+\arctan(\sqrt2 y-1)+\arctan(\sqrt2 y+1)\right]+C.
+\end{aligned}
+\]
+其中 \(y=\dfrac{x}{\sqrt{1+\sqrt{1+x^4}}}\)。该式对一切实数 \(x\) 成立（\(|y|<1\)，对数和反正切均无分支问题）。
+
+\problem{8. 两个三角根式积分}
+
+\sol (1) 令 \(u=\cos x\)，则 \(\mathrm du=-\sin x\,\mathrm dx\)，且
+\[
+\tan x\,\mathrm dx=\frac{\sin x}{\cos x}\mathrm dx=-\frac{\mathrm du}{u}.
+\]
+原积分化为
+\[
+-\int\frac{\mathrm du}{u\sqrt{u^2+u+1}}.
+\]
+令 \(t=1/u\)（在 \(\cos x\ne0\) 的区间上 \(t\) 保号），则
+\(\mathrm du=-t^{-2}\mathrm dt\)、\(\sqrt{u^2+u+1}=\sqrt{t^2+t+1}/|t|\)，故
+\[
+-\int\frac{\mathrm du}{u\sqrt{u^2+u+1}}
+=\sgn(u)\int\frac{\mathrm dt}{\sqrt{t^2+t+1}}.
+\]
+配方并用 \(\int\frac{\mathrm ds}{\sqrt{s^2+c^2}}=\arsinh(s/c)\)，得
+\[
+\int\frac{\mathrm dt}{\sqrt{(t+\frac12)^2+\frac34}}
+=\arsinh\frac{2t+1}{\sqrt3}.
+\]
+因此
+\[
+\boxed{\;
+\int\frac{\tan x}{\sqrt{\cos^2x+\cos x+1}}\mathrm dx
+=\sgn(\cos x)\,\arsinh\frac{\frac2{\cos x}+1}{\sqrt3}+C,\qquad \cos x\ne0.\;}
+\]
+
+(2) 令 \(t=\tan x\)，在 \(\cos x\ne0,\sin x\ne0\) 的区间上，
+\[
+\sin x=\frac t{\sqrt{1+t^2}},\quad
+\cos x=\frac1{\sqrt{1+t^2}},\quad
+\mathrm dx=\frac{\mathrm dt}{1+t^2}.
+\]
+于是
+\[
+\sin^4x+\cos^4x=\frac{t^4+1}{(1+t^2)^2},\qquad
+\sin^2x\sin2x=\frac{2t^3}{(1+t^2)^2}.
+\]
+故原积分化为
+\[
+\frac12\int\frac{\sqrt{t^4+1}}{t^3}\,\mathrm dt.
+\]
+分部积分，取 \(u=\sqrt{t^4+1}\)、\(\mathrm dv=t^{-3}\mathrm dt\)，则
+\(v=-1/(2t^2)\)、\(\mathrm du=2t^3/\sqrt{t^4+1}\,\mathrm dt\)：
+\[
+\frac12\int\frac{\sqrt{t^4+1}}{t^3}\,\mathrm dt
+=-\frac{\sqrt{t^4+1}}{4t^2}
++\frac12\int\frac{t}{\sqrt{t^4+1}}\,\mathrm dt.
+\]
+再令 \(s=t^2\)，则
+\[
+\int\frac{t}{\sqrt{t^4+1}}\mathrm dt
+=\frac12\int\frac{\mathrm ds}{\sqrt{s^2+1}}
+=\frac12\ln(s+\sqrt{s^2+1}).
+\]
+回代得
+\[
+\boxed{\;
+\int\frac{\sqrt{\sin^4x+\cos^4x}}{\sin^2x\sin2x}\mathrm dx
+=-\frac{\sqrt{\sin^4x+\cos^4x}}{4\sin^2x}
++\frac14\ln\left(\tan^2x+\sqrt{\tan^4x+1}\right)+C,\;}
+\]
+其中 \(x\ne k\pi/2\)。最后一项也等于
+\(\frac14\arsinh(\tan^2x)\)。
+
+\section{教材指定必做题（同济第七版）}
+
+\problem{习题 1-2，题 4}
+
+\sol 当 \(n=4k+r\)（\(r=0,1,2,3\)）时，
+\[
+\cos\frac{n\pi}{2}=
+\begin{cases}
+1,&r=0,\\
+0,&r=1,\\
+-1,&r=2,\\
+0,&r=3,
+\end{cases}
+\qquad\text{故}\qquad
+\left|x_n-0\right|
+=|x_n|=\frac{|\cos(n\pi/2)|}{n}\le\frac1n.
+\]
+因此 \(\lim_{n\to\infty}x_n=0\)。对任意 \(\varepsilon>0\)，可取
+\(N=\max\{1,\lfloor1/\varepsilon\rfloor\}\)；当 \(n>N\) 时
+\[
+|x_n|<\frac1n<\varepsilon.
+\]
+当 \(\varepsilon=0.001\) 时取 \(N=1000\)，即 \(n>1000\) 时
+\(|x_n|<0.001\)（因 \(1/1000=0.001\)，而严格小于）。
+
+\problem{习题 1-2，题 5}
+
+\sol 以下都用数列极限的 \(\varepsilon-N\) 定义。
+
+(1) 任给 \(\varepsilon>0\)，取 \(N=\lfloor1/\sqrt{\varepsilon}\rfloor+1\)。当 \(n>N\) 时
+\[
+\left|\frac1{n^2}-0\right|=\frac1{n^2}<\varepsilon.
+\]
+故 \(\displaystyle\lim_{n\to\infty}\frac1{n^2}=0\)。
+
+(2) 任给 \(\varepsilon>0\)，取 \(N=\lfloor1/(4\varepsilon)\rfloor+1\)。当 \(n>N\) 时
+\[
+\left|\frac{3n+1}{2n+1}-\frac32\right|
+=\frac1{2(2n+1)}<\frac1{4n}<\varepsilon.
+\]
+故 \(\displaystyle\lim_{n\to\infty}\frac{3n+1}{2n+1}=\frac32\)。
+
+(3) 若 \(a=0\)，左边恒为 \(1\)，结论显然。设 \(a\ne0\)。任给 \(\varepsilon>0\)，取
+\(N=\left\lfloor\dfrac{|a|}{\sqrt{2\varepsilon}}\right\rfloor+1\)。当 \(n>N\) 时，
+\[
+0\le\frac{\sqrt{n^2+a^2}}n-1
+=\sqrt{1+\frac{a^2}{n^2}}-1
+=\frac{a^2/n^2}{\sqrt{1+a^2/n^2}+1}
+\le\frac{a^2}{2n^2}<\varepsilon.
+\]
+故 \(\displaystyle\lim_{n\to\infty}\frac{\sqrt{n^2+a^2}}n=1\)。
+
+(4) 设 \(x_n=0.\underbrace{999\cdots9}_{n\text{ 个 }9}=1-10^{-n}\)。任给 \(\varepsilon>0\)，
+由 \(10^{-n}<\varepsilon\) 可取 \(N=\max\{1,\lfloor\log_{10}(1/\varepsilon)\rfloor+1\}\)。
+当 \(n>N\) 时 \(10^{-n}<10^{-N}<\varepsilon\)，于是
+\[
+|x_n-1|=10^{-n}<\varepsilon.
+\]
+故 \(\displaystyle\lim_{n\to\infty}0.\underbrace{999\cdots9}_{n\text{ 个 }9}=1\)。
+
+\problem{习题 1-5，题 4}
+
+\sol 题设 \(a_n\to0\)、\(b_n\to1\)、\(c_n\to+\infty\)，且三者非负。
+
+(1) \textbf{错。} “趋于”只保证最终 \(b_n>a_n\)，不保证从第一项起就成立。反例：
+\(b_n\equiv1\)，\(c_n=n\)，\(a_1=2\)，\(a_n=1/n\)（\(n\ge2\)）。则
+\(a_n\to0,b_n\to1,c_n\to\infty\)，但 \(a_1>b_1\)。
+
+(2) \textbf{错。} 同理，只保证最终 \(c_n>b_n\)。反例：
+\(a_n=1/n\)，\(b_n\equiv1\)，\(c_1=0\)，\(c_n=n\)（\(n\ge2\)）。则 \(c_n\to\infty\)，但 \(b_1>c_1\)。
+
+(3) \textbf{错。} 这是 \(0\cdot\infty\) 型不定式，结论不确定。例如
+\[
+a_n=\frac1{n^2},\ c_n=n\quad\Longrightarrow\quad a_nc_n=\frac1n\to0,
+\]
+此时极限存在；而 \(a_n=1/n,c_n=n^2\) 时 \(a_nc_n=n\to+\infty\)，极限不存在（为无穷大）。
+
+(4) \textbf{对。} 因 \(b_n\to1\)，存在 \(N_1\) 使 \(n>N_1\) 时 \(b_n>1/2\)。任给 \(M>0\)，因 \(c_n\to+\infty\)，存在 \(N_2\) 使 \(n>N_2\) 时 \(c_n>2M\)。取
+\(N=\max\{N_1,N_2\}\)，则 \(n>N\) 时 \(b_nc_n>M\)。故 \(b_nc_n\to+\infty\)，从而它没有有限极限，即题中“极限不存在”是对的。
+
+\problem{习题 2-1，题 1、2、8}
+
+\sol \textbf{题 1：}在 \(t_0\) 附近取时间增量 \(\Delta t\)，平均角速度为
+\[
+\frac{\theta(t_0+\Delta t)-\theta(t_0)}{\Delta t}.
+\]
+令 \(\Delta t\to0\) 即得瞬时角速度
+\[
+\omega(t_0)=\lim_{\Delta t\to0}
+\frac{\theta(t_0+\Delta t)-\theta(t_0)}{\Delta t}
+=\theta'(t_0).
+\]
+
+\textbf{题 2：}瞬时温度变化率为
+\[
+T'(t)=\lim_{\Delta t\to0}\frac{T(t+\Delta t)-T(t)}{\Delta t}.
+\]
+物体在冷却，故 \(T'(t)<0\)；温度下降的快慢即“冷却速度”为
+\[
+-T'(t)=\lim_{\Delta t\to0}\frac{T(t)-T(t+\Delta t)}{\Delta t}.
+\]
+若把冷却速度按“温度变化率”理解，则答案就是 \(T'(t)\)（负值）。
+
+\textbf{题 8：答案 (A)，即 \(f(0)=0\) 是 \(F\) 在 \(x=0\) 可导的充分必要条件。}
+
+事实上，记 \(c=f(0)\)，\(A=f'(0)\)，则 \(F(0)=c\)。当 \(h>0\) 时 \(|\sin h|=\sin h\)，故
+\[
+\frac{F(h)-F(0)}h
+=\frac{f(h)(1+\sin h)-c}{h}
+=\frac{f(h)-c}{h}+f(h)\frac{\sin h}{h}
+\]
+当 \(h\to0^+\) 时趋于 \(A+c\)。当 \(h<0\) 时 \(|\sin h|=-\sin h\)，同理右端分子为
+\(f(h)(1-\sin h)-c\)，差商趋于 \(A-c\)。所以
+\[
+F'_+(0)=A+c,\qquad F'_-(0)=A-c.
+\]
+于是 \(F'(0)\) 存在当且仅当 \(A+c=A-c\)，即 \(c=f(0)=0\)。此时左右导数都等于 \(A=f'(0)\)。故选 (A)。
+
+\problem{习题 2-2，题 10}
+
+\sol 设 \(y=f(\,\cdot\,)\) 中的 \(f\) 可导，均用复合函数求导法则。
+
+(1) \(y=f(x^2)\)。令 \(u=x^2\)，则 \(u'=2x\)，故
+\[
+\frac{\mathrm dy}{\mathrm dx}=f'(x^2)\cdot2x=2x f'(x^2).
+\]
+
+(2) \(y=f(\sin^2x)+f(\cos^2x)\)。因
+\((\sin^2x)'=2\sin x\cos x=\sin2x\)，
+\((\cos^2x)'=-2\sin x\cos x=-\sin2x\)，所以
+\[
+\frac{\mathrm dy}{\mathrm dx}
+=\sin2x\bigl[f'(\sin^2x)-f'(\cos^2x)\bigr].
+\]
+
+\problem{习题 2-2，题 11}
+
+\sol 逐题用乘积、商、链式法则：
+
+(1) \(y=e^{-x}(x^2-2x+3)\)：
+\[
+y'=-e^{-x}(x^2-2x+3)+e^{-x}(2x-2)
+=e^{-x}(-x^2+4x-5).
+\]
+
+(2) \(y=\sin^2x\sin(x^2)\)：
+\[
+y'=2\sin x\cos x\sin(x^2)+\sin^2x\cos(x^2)\cdot2x
+=\sin2x\sin(x^2)+2x\sin^2x\cos(x^2).
+\]
+
+(3) \(y=\left(\arctan\frac x2\right)^2\)：
+\[
+y'=2\arctan\frac x2\cdot\frac{1/2}{1+x^2/4}
+=\frac{4}{x^2+4}\arctan\frac x2.
+\]
+
+(4) \(y=\dfrac{\ln x}{x^n}\)：
+\[
+y'=\frac{\frac1x x^n-nx^{n-1}\ln x}{x^{2n}}
+=\frac{1-n\ln x}{x^{n+1}}\qquad(x>0).
+\]
+
+(5) \(y=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}=\tanh x\)：
+\[
+y'=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}{(e^x+e^{-x})^2}
+=\frac4{(e^x+e^{-x})^2}
+=\operatorname{sech}^2x.
+\]
+（若题中自变量写作 \(t\)，则对 \(t\) 求导，结果形式相同。）
+
+(6) \(y=\ln\cos\frac1x\)：
+\[
+y'=\frac{-\sin(1/x)}{\cos(1/x)}
+\cdot\left(-\frac1{x^2}\right)
+=\frac1{x^2}\tan\frac1x.
+\]
+
+(7) \(y=e^{-\sin^2(1/x)}\)：由
+\(\bigl(-\sin^2(1/x)\bigr)'=-2\sin(1/x)\cos(1/x)\cdot(-1/x^2)\)
+\(=\sin(2/x)/x^2\)，得
+\[
+y'=e^{-\sin^2(1/x)}\frac{\sin(2/x)}{x^2}.
+\]
+
+(8) \(y=\sqrt{x+\sqrt x}\)（\(x>0\)）：
+\[
+y'=\frac{1}{2\sqrt{x+\sqrt x}}
+\left(1+\frac1{2\sqrt x}\right)
+=\frac{2\sqrt x+1}{4\sqrt{x}\sqrt{x+\sqrt x}}.
+\]
+
+(9) \(y=x\arcsin\frac x2+\sqrt{4-x^2}\)（\(|x|<2\)）：
+\[
+y'=\arcsin\frac x2+x\cdot\frac{1/2}{\sqrt{1-x^2/4}}
+-\frac{x}{\sqrt{4-x^2}}
+=\arcsin\frac x2
+\]
+（中间一项为 \(x/\sqrt{4-x^2}\)，与最后一项相消）。
+
+(10) \(y=\arcsin\dfrac{2t}{1+t^2}\)。令 \(u=2t/(1+t^2)\)，则
+\[
+u'=\frac{2(1-t^2)}{(1+t^2)^2},\qquad
+\sqrt{1-u^2}=\frac{|1-t^2|}{1+t^2}.
+\]
+故在 \(t\ne\pm1\) 时
+\[
+\frac{\mathrm dy}{\mathrm dt}
+=\frac{u'}{\sqrt{1-u^2}}
+=\frac{2}{1+t^2}\cdot\sgn(1-t^2)
+=\begin{cases}
+\dfrac2{1+t^2},&|t|<1,\\[1ex]
+-\dfrac2{1+t^2},&|t|>1.
+\end{cases}
+\]
+在 \(t=\pm1\) 处 \(u=\pm1\)，反正弦在端点不可导，故不可导。若原题自变量为 \(x\)，将 \(t\) 换成 \(x\) 即可。
+
+\end{document}
+\end{document}
